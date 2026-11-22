@@ -1094,6 +1094,16 @@
   .new-weekly .nw-ico{ font-size:22px; }
   .new-weekly b{ background:#c8102e; color:#fff; padding:2px 8px; border-radius:6px; white-space:nowrap; }
   @media (max-width:640px){ .new-weekly{ font-size:13.5px; margin:10px 12px 2px; } }
+
+  /* ---------- TELÉFONOS: sin decoración navideña ---------- */
+  .phone .xmas-lights, .phone .hero-xmas, .phone .xmas-badge, .phone .candy, .phone .snow-layer{ display:none !important; }
+  .phone footer::before{ content:none !important; display:none !important; }
+  .phone .ship-bar{ background:#123524 !important; color:#fffdf8 !important; border-bottom:2px solid #dcae4a; }
+  .phone .ship-bar b{ background:#dcae4a !important; color:#123524 !important; }
+  .phone .ship-bar .ship-free{ background:#fffdf8 !important; color:#123524 !important; }
+  .phone .tab.active{ box-shadow:none !important; }
+  .more-wrap{ grid-column:1/-1; text-align:center; padding:8px 0 4px; }
+  .more-btn{ padding:12px 26px; border-radius:999px; border:none; background:#123524; color:#fff; font-weight:800; font-size:15px; cursor:pointer; font-family:inherit; }
 </style>
 </head>
 <body>
@@ -2098,6 +2108,7 @@
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   }
 
+  let GRID_LIMIT = 12, GRID_KEY = "";
   function renderGrid(){
     let items;
     if(searchQuery){
@@ -2117,12 +2128,20 @@
     }
     countEl.textContent = `${items.length} camiseta${items.length===1?'':'s'}`;
 
+    // Mostrar de 12 en 12 para que cargue ligero (en modo edición se muestran todas)
+    const gkey = searchQuery + "|" + activeCat + "|" + activeRegion;
+    if(gkey !== GRID_KEY){ GRID_KEY = gkey; GRID_LIMIT = 12; }
+    const total = items.length;
+    if(!editMode) items = items.slice(0, GRID_LIMIT);
+
     let html = items.map(p => {
       const imgs = getImages(p);
       const jerseyInner = imgs.length ? `
         <div class="jersey-carousel">
           <div class="jersey-track">
-            ${imgs.map(src => `<div class="jersey-slide"><img src="${src}" alt="${p.name}" draggable="false" decoding="async" loading="lazy"></div>`).join('')}
+            ${imgs.map((src,i) => i === 0
+              ? `<div class="jersey-slide"><img src="${src}" alt="${p.name}" draggable="false" decoding="async"></div>`
+              : `<div class="jersey-slide"><img data-src="${src}" alt="${p.name}" draggable="false" decoding="async"></div>`).join('')}
           </div>
           ${imgs.length > 1 ? `<div class="jersey-dots">${imgs.map((_,i)=>`<span class="dot ${i===0?'active':''}"></span>`).join('')}</div>` : ''}
         </div>
@@ -2163,6 +2182,9 @@
       </div>
     `}).join("");
 
+    if(!editMode && total > items.length){
+      html += `<div class="more-wrap"><button type="button" class="more-btn" id="more-btn">Ver más camisetas (${total - items.length})</button></div>`;
+    }
     if(editMode){
       html += `
         <div class="card add-card" id="add-card-btn">
@@ -2187,6 +2209,8 @@
     gridEl.querySelectorAll('[data-action="save"]').forEach(btn=>{
       btn.addEventListener("click", ()=> toggleSaved(btn.dataset.id));
     });
+    const moreBtn = document.getElementById("more-btn");
+    if(moreBtn) moreBtn.addEventListener("click", ()=>{ GRID_LIMIT += 12; renderGrid(); });
     const addBtn = document.getElementById("add-card-btn");
     if(addBtn) addBtn.addEventListener("click", ()=> openModal(null));
     attachCarouselHandlers();
@@ -2199,6 +2223,10 @@
       const dots = carousel.querySelectorAll(".jersey-dots .dot");
       const count = slides.length;
       if(count <= 1) return;
+      // Las fotos extra se cargan solo cuando el cliente toca/desliza la tarjeta
+      const loadRest = ()=> carousel.querySelectorAll("img[data-src]").forEach(im=>{ im.src = im.dataset.src; im.removeAttribute("data-src"); });
+      carousel.addEventListener("pointerdown", loadRest, {once:true});
+      carousel.addEventListener("touchstart", loadRest, {once:true, passive:true});
       let index = 0;
       let startX = 0;
       let startY = 0;
