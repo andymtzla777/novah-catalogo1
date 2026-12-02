@@ -1253,7 +1253,8 @@
     <div class="tabs-row">
       <div class="tabs" id="tabs"></div>
       <div style="display:flex; gap:8px;">
-        <button class="edit-toggle hidden" id="recovery-btn" style="display:none;">Correo de recuperación</button>
+        <button class="edit-toggle hidden" id="optimize-btn" style="display:none;">Optimizar fotos</button>
+      <button class="edit-toggle hidden" id="recovery-btn" style="display:none;">Correo de recuperación</button>
       <button class="edit-toggle hidden" id="change-pass-btn" style="display:none;">Cambiar contraseña</button>
         <button class="edit-toggle" id="edit-toggle">Salir de edición</button>
       </div>
@@ -1640,10 +1641,61 @@
     return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
+  // Fotos livianas (miniaturas) para el catálogo; las fotos completas se piden solo al abrir una camiseta
+  const IS_PHONE = document.documentElement.classList.contains("phone");
   function getImages(p){
+    if(!IS_PHONE && FULL_CACHE[p.id]) return FULL_CACHE[p.id];   // en computadora se usan las fotos completas
+    if(p.thumbs && p.thumbs.length) return p.thumbs;
     if(p.images && p.images.length) return p.images;
     if(p.image) return [p.image];
     return [];
+  }
+  const FULL_CACHE = {};
+  async function getFullImages(p){
+    if(p.images && p.images.length) return p.images;              // formato anterior
+    if(FULL_CACHE[p.id]) return FULL_CACHE[p.id];
+    if(!(p.thumbs && p.thumbs.length)) return getImages(p);
+    try{
+      const d = await withTimeout(db.collection("productImages").doc(p.id).get(), 15000);
+      if(d.exists && d.data().images && d.data().images.length){ FULL_CACHE[p.id] = d.data().images; return FULL_CACHE[p.id]; }
+    }catch(e){ console.warn("No se pudieron cargar las fotos completas", e); }
+    return p.thumbs;
+  }
+  function makeThumb(dataUrl, maxDim=480){
+    return new Promise((resolve,reject)=>{
+      const img = new Image();
+      img.onload = ()=>{
+        let { width, height } = img;
+        if(width > maxDim || height > maxDim){
+          if(width > height){ height = Math.round(height*maxDim/width); width = maxDim; }
+          else { width = Math.round(width*maxDim/height); height = maxDim; }
+        }
+        const c = document.createElement("canvas"); c.width = width; c.height = height;
+        c.getContext("2d").drawImage(img,0,0,width,height);
+        resolve(c.toDataURL("image/jpeg",0.72));
+      };
+      img.onerror = reject; img.src = dataUrl;
+    });
+  }
+  // Guarda la camiseta con miniaturas, y las fotos completas aparte
+  async function persistProduct(product, fullImages){
+    const doc = Object.assign({}, product);
+    delete doc.images; delete doc.image; delete doc.thumbs; delete doc.imgCount;
+    if(fullImages && fullImages.length){
+      const thumbs = [];
+      for(const im of fullImages) thumbs.push(await makeThumb(im));
+      await db.collection("productImages").doc(product.id).set({ images: fullImages, updatedAt: Date.now() });
+      doc.thumbs = thumbs; doc.imgCount = thumbs.length;
+      FULL_CACHE[product.id] = fullImages;
+    } else {
+      try{ await db.collection("productImages").doc(product.id).delete(); }catch(e){}
+      delete FULL_CACHE[product.id];
+    }
+    await db.collection("products").doc(product.id).set(doc);
+    // memoria local liviana
+    delete product.images; delete product.image;
+    product.thumbs = doc.thumbs; product.imgCount = doc.imgCount;
+    if(!doc.thumbs) { delete product.thumbs; delete product.imgCount; }
   }
 
   const searchInput = document.getElementById("search-input");
@@ -1771,12 +1823,13 @@
   async function loadProducts(){
     // 1) Si hay caché de una visita anterior, se muestra de inmediato mientras se actualiza
     const cached = await cacheGet("products");
-    if(cached && cached.length){ PRODUCTS = cached; PRODUCTS_FROM_CACHE = true; }
+    if(cached && cached.length && !cached.some(p => p.images && p.images.length)){ PRODUCTS = cached; PRODUCTS_FROM_CACHE = true; }
     try{
       const snap = await fetchProductsFromServer();
       if(!snap.empty){
         PRODUCTS = snap.docs.map(d => d.data());
-        cacheSet("products", PRODUCTS);
+        // Solo se guarda en caché si ya son datos livianos (sin fotos completas dentro)
+        if(!PRODUCTS.some(p => p.images && p.images.length)) cacheSet("products", PRODUCTS); else cacheSet("products", null);
       } else {
         PRODUCTS = DEFAULT_PRODUCTS;
         await seedProducts();
@@ -1784,7 +1837,7 @@
       PRODUCTS_FROM_CACHE = false; LOAD_FAILED = false;
     } catch(e){
       console.error("No se pudieron cargar los productos", e);
-      if(!(cached && cached.length)){ PRODUCTS = []; LOAD_FAILED = true; }
+      if(!(PRODUCTS_FROM_CACHE && PRODUCTS.length)){ PRODUCTS = []; LOAD_FAILED = true; }
     }
   }
   let PRODUCTS_FROM_CACHE = false;
@@ -1814,6 +1867,7 @@
   async function deleteProductRemote(id){
     try{
       await db.collection("products").doc(id).delete();
+      try{ await db.collection("productImages").doc(id).delete(); }catch(e){}
     } catch(e){
       console.error("Error eliminando el producto", e);
       toast("No se pudo eliminar. Intenta de nuevo.");
@@ -2308,7 +2362,7 @@
     });
   }
 
-  function openModal(id){
+  async function openModal(id){
     editingId = id;
     pendingImages = [];
     fImage.value = "";
@@ -2322,7 +2376,8 @@
       fPrice.value = p.price;
       fCat.value = p.cat;
       fRegion.value = p.region || "europa";
-      pendingImages = [...getImages(p)];
+      if(!(p.images && p.images.length) && p.thumbs && p.thumbs.length) toast("Cargando fotos…");
+      pendingImages = [...(await getFullImages(p))];
       modalDeleteBtn.style.display = "block";
     } else {
       modalTitle.textContent = "Agregar camiseta";
@@ -2392,21 +2447,23 @@
     if(editingId){
       const p = PRODUCTS.find(x=>x.id===editingId);
       p.name = name; p.meta = meta; p.price = price; p.cat = cat; p.region = region;
-      p.images = [...pendingImages];
-      delete p.image;
       productToSave = p;
     } else {
       productToSave = {
         id: "p" + Date.now(),
         cat, region, name, meta, price,
-        images: [...pendingImages],
         colors: ["#1f5c40", "#f5f1e8"],
         num: "1"
       };
       PRODUCTS.push(productToSave);
     }
 
-    try{ await saveProduct(productToSave); } catch(e){ return; }
+    try{
+      toast("Guardando…");
+      await persistProduct(productToSave, [...pendingImages]);
+    } catch(e){
+      console.error(e); toast("No se pudo guardar el cambio. Intenta de nuevo."); return;
+    }
     document.getElementById("stat-total").textContent = PRODUCTS.length;
     modalOverlay.classList.remove("open");
     activeCat = cat;
@@ -2422,6 +2479,7 @@
     editToggle.classList.toggle("on", editMode);
     changePassBtn.style.display = editMode ? "inline-flex" : "none";
     document.getElementById("recovery-btn").style.display = editMode ? "inline-flex" : "none";
+    document.getElementById("optimize-btn").style.display = editMode ? "inline-flex" : "none";
     document.getElementById("uni-add").style.display = editMode ? "inline-flex" : "none";
     if(typeof renderUniforms === "function") renderUniforms();
     renderGrid();
@@ -2593,6 +2651,22 @@
     }
   });
 
+  document.getElementById("optimize-btn").addEventListener("click", async ()=>{
+    const legacy = PRODUCTS.filter(p => p.images && p.images.length);
+    if(!legacy.length){ toast("Todas las fotos ya están optimizadas ✔"); return; }
+    const ok = await confirmDialog("Se optimizarán las fotos de " + legacy.length + " camisetas para que el catálogo cargue rápido en celulares. Puede tardar un par de minutos; no cierres la página. ¿Continuar?");
+    if(!ok) return;
+    let done = 0, failed = 0;
+    for(const p of legacy){
+      try{
+        await persistProduct(p, [...p.images]);
+        done++; toast("Optimizando… " + done + " de " + legacy.length);
+      }catch(e){ console.error(e); failed++; }
+    }
+    renderGrid();
+    toast(failed ? ("Listo con " + failed + " error(es). Vuelve a intentar.") : "¡Listo! Fotos optimizadas ✔");
+  });
+
   document.getElementById("recovery-btn").addEventListener("click", ()=>{
     recoveryEmail.value = ""; recoveryError.textContent = "";
     recoveryOverlay.classList.add("open");
@@ -2659,7 +2733,7 @@
   const lb = document.getElementById("lb");
   const lbImg = document.getElementById("lb-img");
   const lbDots = document.getElementById("lb-dots");
-  let lbImages = [], lbIndex = 0;
+  let lbImages = [], lbIndex = 0, LB_TOKEN = 0;
   function lbShow(i){
     lbIndex = (i + lbImages.length) % lbImages.length;
     lbImg.src = lbImages[lbIndex];
@@ -2721,6 +2795,12 @@
     const imgs = getImages(p);
     if(!imgs.length) return;
     openLightbox({ images: imgs, title: p.name, meta: p.meta, price: p.price, link: waLink(p), saveId: p.id });
+    const token = ++LB_TOKEN;
+    if(p.thumbs && p.thumbs.length){
+      getFullImages(p).then(full=>{
+        if(token === LB_TOKEN && lb.classList.contains("open") && full && full.length && full !== p.thumbs){ lbImages = full; lbShow(Math.min(lbIndex, full.length-1)); }
+      });
+    }
   });
 
   // ===== Uniformes: lista =====
@@ -2961,6 +3041,13 @@
     startQuoteRotation();
     hideLoader();
     handleResetLink();
+    // En computadora: se traen en segundo plano las fotos completas para que se vea igual que antes
+    if(!IS_PHONE && PRODUCTS.some(p => p.thumbs && p.thumbs.length)){
+      withTimeout(db.collection("productImages").get(), 30000).then(snap=>{
+        snap.docs.forEach(d=>{ const im = d.data().images; if(im && im.length) FULL_CACHE[d.id] = im; });
+        renderGrid();
+      }).catch(e=>console.warn("No se pudieron traer las fotos completas", e));
+    }
     // Datos del cliente (correo y guardados) sin bloquear la vista
     try{
       await loadEmail();
