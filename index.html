@@ -1480,7 +1480,7 @@
 <!-- CONFIRM MODAL -->
 <div class="modal-overlay" id="confirm-overlay">
   <div class="small-modal">
-    <h3 style="margin:0 0 12px; font-size:17px;">Eliminar camiseta</h3>
+    <h3 style="margin:0 0 12px; font-size:17px;" id="confirm-title">Eliminar camiseta</h3>
     <p id="confirm-message">¿Eliminar esta camiseta del catálogo?</p>
     <div class="modal-actions">
       <button class="btn btn-secondary" id="confirm-cancel">Cancelar</button>
@@ -1748,9 +1748,13 @@
     toastTimer = setTimeout(()=> toastEl.classList.remove("show"), 2600);
   }
 
-  function confirmDialog(message){
+  function confirmDialog(message, opts){
+    opts = opts || {};
     return new Promise((resolve)=>{
       confirmMessage.textContent = message;
+      document.getElementById("confirm-title").textContent = opts.title || "Eliminar camiseta";
+      document.getElementById("confirm-ok").textContent = opts.okText || "Eliminar";
+      document.getElementById("confirm-ok").style.background = opts.okColor || "var(--danger)";
       confirmOverlay.classList.add("open");
       const okBtn = document.getElementById("confirm-ok");
       const cancelBtn = document.getElementById("confirm-cancel");
@@ -2654,7 +2658,7 @@
   document.getElementById("optimize-btn").addEventListener("click", async ()=>{
     const legacy = PRODUCTS.filter(p => p.images && p.images.length);
     if(!legacy.length){ toast("Todas las fotos ya están optimizadas ✔"); return; }
-    const ok = await confirmDialog("Se optimizarán las fotos de " + legacy.length + " camisetas para que el catálogo cargue rápido en celulares. Puede tardar un par de minutos; no cierres la página. ¿Continuar?");
+    const ok = await confirmDialog("Se optimizarán las fotos de " + legacy.length + " camisetas para que el catálogo cargue rápido en celulares. Puede tardar varios minutos (entre más camisetas, más tiempo); no cierres ni recargues la página. ¿Continuar?", { title: "Optimizar fotos", okText: "Continuar", okColor: "#1f5c40" });
     if(!ok) return;
     let done = 0, failed = 0;
     for(const p of legacy){
