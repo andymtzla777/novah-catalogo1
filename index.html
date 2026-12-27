@@ -1007,87 +1007,68 @@
   @keyframes ballBounce{ 0%,100%{ transform:translateY(34px); } 50%{ transform:translateY(-6px); } }
   @keyframes shadowPulse{ 0%,100%{ transform:scale(1); opacity:.35; } 50%{ transform:scale(.55); opacity:.15; } }
 
-  /* ---------- NAVIDAD ---------- */
-  .snow-layer{ position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden; }
-  .flake{ position:absolute; top:-20px; left:var(--x); font-size:var(--s); color:#fff; opacity:.9; text-shadow:0 0 6px rgba(255,255,255,.7); animation:snowFall var(--d) linear infinite, snowSway var(--w) ease-in-out infinite alternate; animation-delay:var(--dl), var(--dl); }
-  @keyframes snowFall{ to{ top:105vh; } }
-  @keyframes snowSway{ from{ margin-left:-18px; } to{ margin-left:18px; } }
-  .xmas-lights{ position:absolute; top:0; left:0; right:0; height:46px; z-index:4; pointer-events:none; display:flex; justify-content:space-between; padding:0 6px; }
-  .xmas-lights::before{ content:""; position:absolute; left:-10px; right:-10px; top:-8px; height:22px; border-bottom:2px solid #0b2a17; border-radius:0 0 50% 50% / 0 0 100% 100%; }
-  .bulb{ position:relative; width:11px; height:17px; border-radius:50% 50% 50% 50% / 35% 35% 65% 65%; margin-top:var(--m); background:var(--c); box-shadow:0 0 10px 3px var(--c); animation:bulbGlow 1.6s ease-in-out infinite; animation-delay:var(--dl); }
-  .bulb::before{ content:""; position:absolute; top:-5px; left:2px; width:7px; height:6px; background:#0b2a17; border-radius:2px; }
-  @keyframes bulbGlow{ 0%,100%{ opacity:1; filter:brightness(1.2); } 50%{ opacity:.45; filter:brightness(.7); } }
-  .hero-xmas{ position:absolute; inset:0; z-index:2; pointer-events:none; }
-  .xm{ position:absolute; height:auto; filter:drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
-  .xm.tree{ right:5%; bottom:10px; width:92px; animation:xmBob 4s ease-in-out infinite; }
-  .xm.tree2{ right:calc(5% + 78px); bottom:4px; width:58px; animation:xmBob 4s ease-in-out infinite .9s; }
-  .xm.gift{ right:calc(5% + 128px); bottom:4px; width:44px; }
-  .xm.gift2{ right:calc(5% + 28px); bottom:2px; width:36px; }
-  .xm.snowman{ left:3%; bottom:12px; width:64px; animation:xmBob 3.6s ease-in-out infinite; }
+  /* ---------- AÑO NUEVO ---------- */
+  .ny-layer{ position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden; }
+  .conf{ position:absolute; top:-16px; left:var(--x); width:var(--w); height:var(--h); background:var(--c); opacity:.9; border-radius:2px; will-change:transform; animation:confFall var(--d) linear infinite; animation-delay:var(--dl); }
+  .conf.dot{ border-radius:50%; }
+  @keyframes confFall{ 0%{ transform:translate3d(0,0,0) rotate(0); } 50%{ transform:translate3d(var(--sw),55vh,0) rotate(280deg); } 100%{ transform:translate3d(calc(var(--sw) * -1),112vh,0) rotate(600deg); } }
+  .ny-lights{ position:absolute; top:0; left:0; right:0; height:46px; z-index:4; pointer-events:none; display:flex; justify-content:space-between; padding:0 6px; }
+  .ny-lights::before{ content:""; position:absolute; left:-10px; right:-10px; top:-8px; height:22px; border-bottom:2px solid #f3d98b; border-radius:0 0 50% 50% / 0 0 100% 100%; }
+  .ny-flag{ position:relative; margin-top:var(--m); width:0; height:0; border-left:11px solid transparent; border-right:11px solid transparent; border-top:20px solid var(--c); transform:rotate(var(--r)); transform-origin:50% 0; filter:drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
   @keyframes xmBob{ 0%,100%{ transform:translateY(0) rotate(-1.5deg); } 50%{ transform:translateY(-5px) rotate(1.5deg); } }
-  .xmas-badge{ display:inline-flex; align-items:center; gap:6px; margin:6px 0 12px; padding:5px 14px; border-radius:999px; background:rgba(200,16,46,.85); border:1px solid #ffd23f; color:#fff; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; box-shadow:0 0 14px rgba(255,210,63,.45); }
-  .tab.active{ box-shadow:0 0 0 2px #e63946, 0 0 12px rgba(230,57,70,.55); }
-  .hero h1{ text-shadow:0 0 18px rgba(255,210,63,.4), 2px 2px 0 rgba(200,16,46,.55); }
+  .ny-burst{ position:absolute; width:0; height:0; pointer-events:none; z-index:3; }
+  .ny-burst i{ position:absolute; left:0; top:0; width:5px; height:5px; border-radius:50%; background:var(--c); box-shadow:0 0 6px var(--c); animation:nyBurst 1.5s ease-out forwards; }
+  @keyframes nyBurst{ 0%{ transform:translate(0,0) scale(1); opacity:1; } 100%{ transform:translate(var(--dx),var(--dy)) scale(.3); opacity:0; } }
+  .ny-intro{ position:fixed; inset:0; z-index:9000; pointer-events:none; overflow:hidden; }
+  .ny-intro{ animation:nyDim 4.8s ease-out .7s both; }
+  @keyframes nyDim{ 0%{ background:rgba(5,8,25,0); } 15%,80%{ background:rgba(5,8,25,.6); } 100%{ background:rgba(5,8,25,0); } }
+  .ny-rocket{ position:absolute; left:50%; bottom:-20px; width:4px; height:46px; margin-left:-2px; border-radius:4px; background:linear-gradient(to top,rgba(255,210,63,0),#ffd23f 60%,#fff); box-shadow:0 0 10px #ffd23f; animation:nyRocket .75s cubic-bezier(.3,.6,.4,1) forwards; }
+  @keyframes nyRocket{ to{ transform:translateY(calc(-1 * var(--rise))); opacity:.9; } }
+  .ny-big{ position:absolute; width:0; height:0; }
+  .ny-big i{ position:absolute; left:0; top:0; width:7px; height:7px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c); animation:nyBig 1.9s cubic-bezier(.1,.7,.3,1) forwards; }
+  @keyframes nyBig{ 0%{ transform:translate(0,0) scale(1.2); opacity:1; } 70%{ opacity:1; } 100%{ transform:translate(var(--dx),calc(var(--dy) + 50px)) scale(.2); opacity:0; } }
+  .ny-hello{ position:absolute; left:0; right:0; top:42%; transform:translateY(-50%); text-align:center; font-family:'Anton',sans-serif; font-weight:400; font-size:clamp(54px,9vw,120px); letter-spacing:.02em; line-height:1.05; background:linear-gradient(180deg,#fff3b0,#ffd23f 50%,#b8860b); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; filter:drop-shadow(0 4px 10px rgba(0,0,0,.55)); opacity:0; animation:nyHello 4.6s ease-out forwards; }
+  .ny-hello small{ display:block; font-size:.2em; font-weight:500; letter-spacing:.14em; text-transform:uppercase; margin-top:14px; -webkit-text-fill-color:#fff; color:#fff; filter:none; text-shadow:0 2px 8px rgba(0,0,0,.7); font-family:'Work Sans',sans-serif; }
+  @keyframes nyHello{ 0%{ opacity:0; transform:translateY(-50%) scale(.3); } 14%{ opacity:1; transform:translateY(-50%) scale(1.12); } 22%{ transform:translateY(-50%) scale(1); } 82%{ opacity:1; } 100%{ opacity:0; transform:translateY(-50%) scale(1.06); } }
+  .ny-toast{ position:absolute; right:7%; top:232px; z-index:2; width:230px; text-align:center; pointer-events:none; filter:drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+  .ny-toast svg{ display:block; margin:0 auto; overflow:visible; }
+  .ny-toast .clink{ transform-box:fill-box; transform-origin:center; animation:nyClink 2.6s ease-in-out infinite; }
+  @keyframes nyClink{ 0%,100%{ opacity:.55; transform:translate(110px,22px) scale(.8); } 50%{ opacity:1; transform:translate(110px,22px) scale(1.1); } }
+  .ny-year{ display:flex; align-items:center; justify-content:center; gap:12px; margin-top:6px; font-family:'Anton',sans-serif; font-size:60px; line-height:1; letter-spacing:.06em; background:linear-gradient(180deg,#fff3b0,#ffd23f 55%,#c8932a); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
+  .ny-year span{ width:26px; height:2px; background:#f3d98b; opacity:.8; -webkit-text-fill-color:initial; }
+  @media (max-width:1100px){ .ny-toast{ display:none; } }
+  .phone .ny-toast{ display:none !important; }
+  .ny-badge{ font-family:'Work Sans',sans-serif; display:inline-flex; align-items:center; gap:6px; margin:6px 0 12px; padding:5px 14px; border-radius:999px; background:linear-gradient(90deg,#ff4f8b,#ff8a3d); border:1px solid #ffe27a; color:#fff; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; box-shadow:0 0 14px rgba(255,210,63,.45); }
+  .tab.active{ box-shadow:0 0 0 2px #ff4f8b, 0 0 12px rgba(255,79,139,.5); }
+  .hero h1{ text-shadow:0 0 18px rgba(255,210,63,.45), 3px 3px 0 rgba(255,79,139,.6); }
   footer{ position:relative; }
-  footer::before{ content:"🎄 ⛄ 🎁 ❄️ 🎅 ❄️ 🎁 ⛄ 🎄"; display:block; text-align:center; letter-spacing:.4em; font-size:18px; margin-bottom:8px; }
-  .candy{ height:8px; background:repeating-linear-gradient(45deg,#c8102e 0 12px,#fff 12px 24px); }
-  .xm-title-border{ }
-  @media (max-width:640px){ .xm.tree{ width:66px; } .xm.tree2{ width:42px; right:calc(5% + 56px); } .xm.gift{ width:32px; right:calc(5% + 92px); } .xm.gift2{ width:28px; } .xm.snowman{ width:46px; } .bulb{ width:9px; height:14px; } }
-  @media (prefers-reduced-motion:reduce){ .flake, .bulb, .xm{ animation:none; } .snow-layer{ display:none; } }
+  footer::before{ content:"✦   ✦   ✦"; display:block; text-align:center; letter-spacing:.3em; font-size:16px; background:linear-gradient(90deg,#ff4f8b,#ffd23f,#27c7e8,#8a5cf5); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; margin-bottom:10px; }
+  .ny-stripe{ height:5px; background:linear-gradient(90deg,#ff4f8b,#ffd23f,#3ddc97,#27c7e8,#8a5cf5,#ff4f8b); }
+  
+  @media (prefers-reduced-motion:reduce){ .conf{ animation:none; } .ny-layer{ display:none; } }
 
-  .ship-bar{ position:relative; z-index:60; display:flex; align-items:center; justify-content:center; gap:10px; padding:10px 44px 10px 16px; background:linear-gradient(90deg,#c8102e,#e63946,#c8102e); background-size:200% 100%; animation:shipShine 6s linear infinite; color:#fff; font-weight:800; font-size:15px; text-align:center; line-height:1.3; box-shadow:0 2px 10px rgba(0,0,0,.25); }
+  .ship-bar{ position:relative; z-index:60; display:flex; align-items:center; justify-content:center; gap:10px; padding:10px 44px 10px 16px; background:linear-gradient(90deg,#1a1450,#5b2a9e,#1a1450); border-bottom:2px solid #ffd23f; background-size:200% 100%; animation:shipShine 6s linear infinite; color:#fff; font-weight:800; font-size:15px; text-align:center; line-height:1.3; box-shadow:0 2px 10px rgba(0,0,0,.25); }
   .ship-bar .ship-ico{ font-size:20px; animation:shipBounce 1.8s ease-in-out infinite; }
-  .ship-bar b{ background:#fff; color:#c8102e; padding:2px 8px; border-radius:6px; white-space:nowrap; }
-  .ship-bar .ship-free{ background:#ffd23f; color:#14532d; padding:2px 8px; border-radius:6px; white-space:nowrap; }
+  .ship-bar b{ background:#ffd23f; color:#0b1030; padding:2px 8px; border-radius:6px; white-space:nowrap; }
+  .ship-bar .ship-free{ background:#fff; color:#0b1030; padding:2px 8px; border-radius:6px; white-space:nowrap; }
   .ship-close{ position:absolute; right:8px; top:50%; transform:translateY(-50%); width:30px; height:30px; border:none; border-radius:50%; background:rgba(0,0,0,.25); color:#fff; font-size:18px; cursor:pointer; line-height:1; }
   @keyframes shipShine{ to{ background-position:200% 0; } }
   @keyframes shipBounce{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(5px); } }
   @media (max-width:640px){ .ship-bar{ font-size:13px; padding:9px 40px 9px 12px; } }
   @media (prefers-reduced-motion:reduce){ .ship-bar, .ship-bar .ship-ico{ animation:none; } }
 
-  /* ---------- SANTA Y DUENDES ---------- */
-  .santa-fly{ position:fixed; top:var(--top,16vh); left:0; width:230px; z-index:55; pointer-events:none; animation:santaFly 9s linear forwards; }
-  .santa-fly svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 6px 8px rgba(0,0,0,.35)); animation:santaBob 1.2s ease-in-out infinite; }
-  .santa-fly .hoho{ position:absolute; top:-26px; left:60px; background:#fff; color:#c8102e; font-weight:900; font-size:13px; padding:4px 10px; border-radius:12px; white-space:nowrap; animation:hohoPop 9s linear forwards; }
-  .santa-fly .hoho::after{ content:""; position:absolute; bottom:-6px; left:18px; border:6px solid transparent; border-top-color:#fff; border-bottom:0; }
-  @keyframes santaFly{ from{ transform:translateX(105vw); } to{ transform:translateX(-300px); } }
-  @keyframes santaBob{ 0%,100%{ transform:translateY(0) rotate(-1deg); } 50%{ transform:translateY(-8px) rotate(1deg); } }
-  @keyframes hohoPop{ 0%,25%{ opacity:0; transform:scale(.6); } 32%,70%{ opacity:1; transform:scale(1); } 80%,100%{ opacity:0; transform:scale(.9); } }
-  .elf-scene{ position:fixed; left:8px; bottom:0; width:210px; z-index:55; pointer-events:none; animation:elfScene 11s ease-in-out forwards; }
-  .elf-scene svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
-  @keyframes elfScene{ 0%{ transform:translateY(130%); } 10%,88%{ transform:translateY(0); } 100%{ transform:translateY(130%); } }
-  .hammer{ transform-box:fill-box; transform-origin:90% 90%; animation:hammerHit .5s ease-in-out infinite; }
-  .hammer.b{ animation-delay:.25s; }
-  @keyframes hammerHit{ 0%,100%{ transform:rotate(-35deg); } 50%{ transform:rotate(18deg); } }
-  .toy-p1,.toy-p2,.toy-p3,.toy-p4{ opacity:0; animation-duration:11s; animation-fill-mode:forwards; animation-timing-function:steps(1,end); }
-  .toy-p1{ animation-name:toyP1; } .toy-p2{ animation-name:toyP2; } .toy-p3{ animation-name:toyP3; } .toy-p4{ animation-name:toyP4; }
-  @keyframes toyP1{ 0%,22%{opacity:0;} 23%,100%{opacity:1;} }
-  @keyframes toyP2{ 0%,38%{opacity:0;} 39%,100%{opacity:1;} }
-  @keyframes toyP3{ 0%,54%{opacity:0;} 55%,100%{opacity:1;} }
-  @keyframes toyP4{ 0%,68%{opacity:0;} 69%,100%{opacity:1;} }
-  .toy-done{ transform-box:fill-box; transform-origin:center; opacity:0; animation:toyDone 11s linear forwards; }
-  @keyframes toyDone{ 0%,69%{ opacity:0; transform:scale(.3); } 74%{ opacity:1; transform:scale(1.4); } 82%,100%{ opacity:0; transform:scale(1.8); } }
-  .elf-say{ position:absolute; top:2px; right:6px; background:#fff; color:#14532d; font-weight:800; font-size:12px; padding:3px 9px; border-radius:10px; opacity:0; animation:elfSay 11s linear forwards; }
-  @keyframes elfSay{ 0%,70%{ opacity:0; } 74%,86%{ opacity:1; } 92%,100%{ opacity:0; } }
-  @media (max-width:640px){ .santa-fly{ width:170px; } .elf-scene{ width:160px; bottom:60px; } }
-  @media (prefers-reduced-motion:reduce){ .santa-fly, .elf-scene{ display:none; } }
-
-  .ship-bar{ padding:10px 16px !important; min-height:64px; box-sizing:border-box; }
+    .ship-bar{ padding:10px 16px !important; min-height:64px; box-sizing:border-box; }
   .ship-msg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px; padding:8px 16px; opacity:0; transition:opacity .6s ease; }
   .ship-msg.show{ opacity:1; }
   @media (max-width:640px){ .ship-bar{ min-height:58px; } .ship-msg{ padding:6px 12px; } }
 
   /* ---------- MODO LIGERO (teléfonos) ---------- */
-  .phone .snow-layer{ display:none !important; }
-  .phone .bulb{ animation:none !important; box-shadow:none !important; filter:none !important; }
-  .phone .xm{ animation:none !important; filter:none !important; }
-  .phone .xm.tree2, .phone .xm.gift, .phone .xm.gift2{ display:none !important; }
-  .phone .ship-bar{ animation:none !important; background:#c8102e !important; box-shadow:none !important; }
+  .phone .ship-bar{ animation:none !important; background:#2a1a6e !important; box-shadow:none !important; }
   .phone .ship-bar .ship-ico{ animation:none !important; }
   .phone .ship-msg{ transition:none !important; }
-  .phone .xmas-badge, .phone .tab.active, .phone .hero h1{ box-shadow:none !important; text-shadow:none !important; }
-  .phone .tab.active{ box-shadow:0 0 0 2px #e63946 !important; }
-  .phone .santa-fly, .phone .elf-scene{ display:none !important; }
+  .phone .ny-badge, .phone .hero h1{ box-shadow:none !important; text-shadow:none !important; }
+  .phone .ny-flag{ filter:none !important; }
+  .phone .conf{ animation-duration:calc(var(--d) * 1.4); }
   .phone .card, .phone .jersey{ will-change:auto; }
   .ld-wait{ max-width:320px; font-size:13px; line-height:1.45; color:#fffdf8; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); padding:8px 14px; border-radius:12px; }
   .new-weekly{ display:flex; align-items:center; justify-content:center; gap:10px; margin:12px auto 4px; max-width:880px; padding:10px 14px; border-radius:12px; background:linear-gradient(90deg,#fff7df,#ffe9b0); border:1.5px solid #dcae4a; color:#3a2a06; font-weight:800; font-size:15px; text-align:center; line-height:1.3; }
@@ -1095,46 +1076,19 @@
   .new-weekly b{ background:#c8102e; color:#fff; padding:2px 8px; border-radius:6px; white-space:nowrap; }
   @media (max-width:640px){ .new-weekly{ font-size:13.5px; margin:10px 12px 2px; } }
 
-  /* ---------- TELÉFONOS: sin decoración navideña ---------- */
-  .phone .xmas-lights, .phone .hero-xmas, .phone .xmas-badge, .phone .candy, .phone .snow-layer{ display:none !important; }
-  .phone footer::before{ content:none !important; display:none !important; }
-  .phone .ship-bar{ background:#123524 !important; color:#fffdf8 !important; border-bottom:2px solid #dcae4a; }
-  .phone .ship-bar b{ background:#dcae4a !important; color:#123524 !important; }
-  .phone .ship-bar .ship-free{ background:#fffdf8 !important; color:#123524 !important; }
-  .phone .tab.active{ box-shadow:none !important; }
+  /* ---------- TELÉFONOS: decoración mínima de Año Nuevo ---------- */
+  .phone .ship-bar b{ background:#ffd23f !important; color:#0b1030 !important; }
+  .phone .ship-bar .ship-free{ background:#fff !important; color:#0b1030 !important; }
+  .phone .tab.active{ box-shadow:0 0 0 2px #ff4f8b !important; }
   .more-wrap{ grid-column:1/-1; text-align:center; padding:8px 0 4px; }
   .more-btn{ padding:12px 26px; border-radius:999px; border:none; background:#123524; color:#fff; font-weight:800; font-size:15px; cursor:pointer; font-family:inherit; }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="tree" viewBox="0 0 100 130">
-      <rect x="43" y="106" width="14" height="22" fill="#6b3f1d"/>
-      <path d="M50 4L82 46H66L90 80H72L98 112H2L28 80H10L34 46H18z" fill="#1f8a43"/>
-      <path d="M50 4L66 46H50L72 80H50L84 112H50z" fill="#16722f" opacity=".6"/>
-      <path d="M50 -2l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#ffd23f" transform="translate(0 6)"/>
-      <circle cx="40" cy="52" r="4" fill="#e63946"/><circle cx="60" cy="72" r="4" fill="#ffd23f"/><circle cx="38" cy="88" r="4" fill="#4aa3ff"/><circle cx="66" cy="98" r="4" fill="#e63946"/><circle cx="28" cy="104" r="3.5" fill="#ffd23f"/>
-    </symbol>
-    <symbol id="gift" viewBox="0 0 60 60">
-      <rect x="4" y="22" width="52" height="34" rx="3" fill="#c8102e"/>
-      <rect x="2" y="14" width="56" height="12" rx="3" fill="#e63946"/>
-      <rect x="26" y="14" width="8" height="42" fill="#ffd23f"/>
-      <path d="M30 14C20 2 8 8 16 14zM30 14C40 2 52 8 44 14z" fill="#ffd23f"/>
-    </symbol>
-    <symbol id="snowman" viewBox="0 0 70 110">
-      <circle cx="35" cy="80" r="27" fill="#fff"/><circle cx="35" cy="40" r="20" fill="#fff"/>
-      <rect x="20" y="10" width="30" height="5" fill="#1a1024"/><rect x="25" y="-4" width="20" height="16" fill="#1a1024"/><rect x="25" y="6" width="20" height="4" fill="#c8102e"/>
-      <circle cx="28" cy="36" r="2.5" fill="#1a1024"/><circle cx="42" cy="36" r="2.5" fill="#1a1024"/>
-      <path d="M35 42l16 4-16 3z" fill="#ff7a1a"/>
-      <path d="M17 56q18 10 36 0l2 8q-20 10-40 0z" fill="#c8102e"/>
-      <circle cx="35" cy="76" r="2.5" fill="#1a1024"/><circle cx="35" cy="88" r="2.5" fill="#1a1024"/>
-    </symbol>
-  </defs>
-</svg>
 
-<div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+<div class="ny-layer" id="ny-layer" aria-hidden="true"></div>
 
 <div id="loader" role="status" aria-live="polite">
   <div class="ld-brand">NOVAH</div>
@@ -1149,7 +1103,7 @@
   <div class="ship-msg"><span class="ship-ico">📦</span><span>El envío puede tardar aproximadamente de <b>2 a 3 semanas</b></span></div>
 </div>
 
-<div class="candy" aria-hidden="true"></div>
+<div class="ny-stripe" aria-hidden="true"></div>
 <div class="hero">
   <svg class="pitch-bg" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -1199,16 +1153,38 @@
       <circle class="chalk-o" cx="820" cy="330" r="11"/>
     </g>
   </svg>
-  <div class="xmas-lights" id="xmas-lights" aria-hidden="true"></div>
-  <div class="hero-xmas" aria-hidden="true">
-    <svg class="xm snowman" viewBox="0 0 70 110"><use href="#snowman"/></svg>
-    <svg class="xm gift" viewBox="0 0 60 60"><use href="#gift"/></svg>
-    <svg class="xm tree2" viewBox="0 0 100 130"><use href="#tree"/></svg>
-    <svg class="xm tree" viewBox="0 0 100 130"><use href="#tree"/></svg>
-    <svg class="xm gift2" viewBox="0 0 60 60"><use href="#gift"/></svg>
+  <div class="ny-lights" id="ny-lights" aria-hidden="true"></div>
+  <div class="ny-toast" aria-hidden="true">
+    <svg viewBox="0 0 220 150" width="230" height="157">
+      <defs><linearGradient id="nyWine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#e0a92c"/></linearGradient></defs>
+      <g transform="translate(24 18) rotate(18 20 110)"><g class="gl">
+        <path d="M9 4H31L28.5 62Q27.5 75 20 78Q12.5 75 11.5 62Z" fill="rgba(255,255,255,.14)" stroke="#f3d98b" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M10.6 26H29.4L28.5 62Q27.5 75 20 78Q12.5 75 11.5 62Z" fill="url(#nyWine)"/>
+        <path d="M20 78V108" stroke="#f3d98b" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M8 113Q20 107 32 113Q20 117 8 113Z" fill="#f3d98b"/>
+        <circle cx="17" cy="60" r="1.6" fill="#fff"/><circle cx="23" cy="50" r="1.3" fill="#fff"/><circle cx="19" cy="40" r="1.6" fill="#fff"/><circle cx="24" cy="32" r="1.2" fill="#fff"/>
+        <path d="M14 10L15.5 58" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/>
+      </g></g>
+      <g transform="translate(156 18) rotate(-18 20 110) translate(40 0) scale(-1 1)"><g class="gl">
+        <path d="M9 4H31L28.5 62Q27.5 75 20 78Q12.5 75 11.5 62Z" fill="rgba(255,255,255,.14)" stroke="#f3d98b" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M10.6 26H29.4L28.5 62Q27.5 75 20 78Q12.5 75 11.5 62Z" fill="url(#nyWine)"/>
+        <path d="M20 78V108" stroke="#f3d98b" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M8 113Q20 107 32 113Q20 117 8 113Z" fill="#f3d98b"/>
+        <circle cx="17" cy="60" r="1.6" fill="#fff"/><circle cx="23" cy="50" r="1.3" fill="#fff"/><circle cx="19" cy="40" r="1.6" fill="#fff"/><circle cx="24" cy="32" r="1.2" fill="#fff"/>
+        <path d="M14 10L15.5 58" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/>
+      </g></g>
+      <g class="clink" transform="translate(110 22)" fill="#fff6c8">
+        <path d="M0 -15L3 -3L15 0L3 3L0 15L-3 3L-15 0L-3 -3Z"/>
+        <path d="M-22 -12L-20 -8L-16 -6L-20 -4L-22 0L-24 -4L-28 -6L-24 -8Z" transform="scale(.6) translate(-10 -4)"/>
+        <path d="M26 -14L28 -10L32 -8L28 -6L26 -2L24 -6L20 -8L24 -10Z" transform="scale(.7) translate(14 -6)"/>
+      </g>
+    </svg>
+    <div class="ny-year"><span></span>2027<span></span></div>
   </div>
+  
+  
   <div class="hero-inner">
-    <div class="xmas-badge">🎅 Edición Navideña · ¡Felices fiestas!</div>
+    <div class="ny-badge">Feliz Año Nuevo 2027</div>
     <div class="brand-row">
       <div class="brand" id="brand-trigger">
         <div class="brand-mark"></div>
@@ -2914,62 +2890,93 @@
   });
 
 
-  // ===== Navidad: nieve y luces =====
-  (function(){
-    const sl = document.getElementById("snow-layer");
-    const PH = document.documentElement.classList.contains("phone");
-    const glyphs = ["❄","❅","❆","•"];
-    let h = "";
-    for(let i=0;i<(PH?0:38);i++){
-      const g = glyphs[i%glyphs.length];
-      h += '<span class="flake" style="--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(10+Math.random()*16).toFixed(0)+'px;--d:'+(9+Math.random()*10).toFixed(1)+'s;--w:'+(2+Math.random()*3).toFixed(1)+'s;--dl:-'+(Math.random()*14).toFixed(1)+'s">'+g+'</span>';
-    }
-    sl.innerHTML = h;
-    const lights = document.getElementById("xmas-lights");
-    const colors = ["#ff3b3b","#ffd23f","#3bd16f","#4aa3ff","#ff7ad9"];
-    const n = document.documentElement.classList.contains("phone") ? 9 : Math.max(12, Math.round(window.innerWidth/34));
-    let b = "";
-    for(let i=0;i<n;i++){
-      const m = 8 + Math.round(Math.sin(i/n*Math.PI)*14);
-      b += '<span class="bulb" style="--c:'+colors[i%colors.length]+';--m:'+m+'px;--dl:-'+(i%5*0.3).toFixed(1)+'s"></span>';
-    }
-    lights.innerHTML = b;
-  })();
-
-
-  // ===== Santa Claus y duendes (aparecen de vez en cuando) =====
-  (function(){
+    // ===== Año Nuevo: intro (solo computadora) =====
+  window.__nyIntro = function(){
+    if(window.__nyDone) return; window.__nyDone = true;
     if(document.documentElement.classList.contains("phone")) return;
     if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const SANTA = '<svg viewBox="0 0 260 96" xmlns="http://www.w3.org/2000/svg">\n  <g stroke="#7a4a1d" stroke-width="2" fill="none"><path d="M70 50C100 46 120 52 140 56"/><path d="M22 54C60 56 90 54 140 58"/></g>\n  <!-- reno -->\n  <g><ellipse cx="46" cy="52" rx="20" ry="11" fill="#9a5b25"/>\n   <circle cx="22" cy="40" r="9" fill="#9a5b25"/><circle cx="14" cy="42" r="3.5" fill="#e63946"/>\n   <path d="M20 32l-4-12m4 12l6-10m-6 10l-12-6" stroke="#6b3f1d" stroke-width="2.5" fill="none" stroke-linecap="round"/>\n   <path d="M34 60l-4 16M42 62l-2 15M56 62l2 15M64 60l5 14" stroke="#6b3f1d" stroke-width="4" stroke-linecap="round"/></g>\n  <!-- trineo -->\n  <path d="M130 56h96q-6 20-26 22H146q-18 0-16-22z" fill="#c8102e"/>\n  <path d="M122 86q40 8 110 0" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round"/>\n  <path d="M122 86q-8 0-6-8" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round"/>\n  <!-- santa -->\n  <circle cx="190" cy="34" r="11" fill="#f6c9a0"/>\n  <path d="M178 34q12 22 24 0q-2 16-12 18q-10-2-12-18z" fill="#fff"/>\n  <path d="M178 30q12-24 26-6l-4 6q-10-6-22 0z" fill="#c8102e"/>\n  <circle cx="205" cy="22" r="4.5" fill="#fff"/>\n  <rect x="176" y="46" width="28" height="14" rx="6" fill="#c8102e"/>\n  <rect x="140" y="30" width="30" height="28" rx="10" fill="#9a5b25"/><path d="M150 30q5-8 10 0" stroke="#6b3f1d" stroke-width="3" fill="none"/>\n  <circle cx="186" cy="32" r="1.8" fill="#1a1024"/><circle cx="194" cy="32" r="1.8" fill="#1a1024"/>\n</svg>';
-    const ELVES = '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">\n  <!-- mesa -->\n  <rect x="62" y="92" width="96" height="10" rx="3" fill="#8a5a2b"/>\n  <rect x="70" y="102" width="8" height="26" fill="#6b3f1d"/><rect x="142" y="102" width="8" height="26" fill="#6b3f1d"/>\n  <!-- juguete: robot que se arma por partes -->\n  <g>\n    <rect class="toy-p1" x="97" y="68" width="26" height="24" rx="3" fill="#4aa3ff"/>\n    <rect class="toy-p2" x="100" y="52" width="20" height="16" rx="3" fill="#ffd23f"/>\n    <g class="toy-p3"><rect x="88" y="70" width="8" height="18" rx="3" fill="#e63946"/><rect x="124" y="70" width="8" height="18" rx="3" fill="#e63946"/></g>\n    <g class="toy-p4"><circle cx="106" cy="59" r="2" fill="#1a1024"/><circle cx="114" cy="59" r="2" fill="#1a1024"/><path d="M110 52V44" stroke="#c8102e" stroke-width="2"/><circle cx="110" cy="42" r="3" fill="#c8102e"/></g>\n    <text class="toy-done" x="110" y="40" text-anchor="middle" font-size="22">✨</text>\n  </g>\n  <!-- duende izquierdo -->\n  <g>\n    <path d="M12 52L30 14L48 52z" fill="#14a050"/><rect x="12" y="49" width="36" height="7" rx="3" fill="#c8102e"/><circle cx="30" cy="12" r="4" fill="#fff"/>\n    <circle cx="30" cy="66" r="14" fill="#f6c9a0"/><circle cx="25" cy="64" r="2" fill="#1a1024"/><circle cx="35" cy="64" r="2" fill="#1a1024"/><path d="M25 71q5 4 10 0" stroke="#c8102e" stroke-width="2" fill="none"/>\n    <path d="M14 66l-6-4M46 66l6-4" stroke="#f6c9a0" stroke-width="0"/>\n    <rect x="16" y="80" width="28" height="30" rx="8" fill="#14a050"/><rect x="16" y="94" width="28" height="5" fill="#c8102e"/>\n    <path d="M22 110v14M38 110v14" stroke="#c8102e" stroke-width="6" stroke-linecap="round"/>\n    <g class="hammer"><rect x="44" y="64" width="26" height="5" rx="2" fill="#8a5a2b"/><rect x="64" y="58" width="12" height="16" rx="2" fill="#777"/></g>\n  </g>\n  <!-- duende derecho -->\n  <g>\n    <path d="M170 52L188 14L206 52z" fill="#c8102e"/><rect x="170" y="49" width="36" height="7" rx="3" fill="#14a050"/><circle cx="188" cy="12" r="4" fill="#fff"/>\n    <circle cx="188" cy="66" r="14" fill="#f6c9a0"/><circle cx="183" cy="64" r="2" fill="#1a1024"/><circle cx="193" cy="64" r="2" fill="#1a1024"/><path d="M183 71q5 4 10 0" stroke="#c8102e" stroke-width="2" fill="none"/>\n    <rect x="174" y="80" width="28" height="30" rx="8" fill="#c8102e"/><rect x="174" y="94" width="28" height="5" fill="#14a050"/>\n    <path d="M180 110v14M196 110v14" stroke="#14a050" stroke-width="6" stroke-linecap="round"/>\n    <g class="hammer b" transform="translate(220 0) scale(-1 1)"><rect x="44" y="64" width="26" height="5" rx="2" fill="#8a5a2b"/><rect x="64" y="58" width="12" height="16" rx="2" fill="#777"/></g>\n  </g>\n</svg>';
-    let busy = false, count = 0;
-    function rnd(a,b){ return a + Math.random()*(b-a); }
-    function santa(){
-      if(busy || document.hidden) return schedule();
-      busy = true;
-      const el = document.createElement("div");
-      el.className = "santa-fly";
-      el.style.setProperty("--top", rnd(14,45).toFixed(0)+"vh");
-      el.innerHTML = '<div class="hoho">¡Jo, jo, jo! 🎅</div>' + SANTA;
-      document.body.appendChild(el);
-      setTimeout(()=>{ el.remove(); busy = false; schedule(); }, 9200);
+    const cols = ["#ffd23f","#ff4f8b","#27c7e8","#ffffff","#8a5cf5","#3ddc97","#ff8a3d"];
+    const o = document.createElement("div"); o.className = "ny-intro"; document.body.appendChild(o);
+    const W = window.innerWidth, H = window.innerHeight;
+    function boom(x,y,R,n,ring){
+      const d = document.createElement("div"); d.className = "ny-big";
+      d.style.left = x+"px"; d.style.top = y+"px";
+      let p = "";
+      for(let k=0;k<(ring?2:1);k++){
+        const c = cols[Math.floor(Math.random()*cols.length)];
+        for(let i=0;i<n;i++){
+          const a = i/n*Math.PI*2 + k*.1, r = (k? R*.55 : R) * (0.9+Math.random()*.2);
+          p += '<i style="--c:'+c+';--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r).toFixed(0)+'px"></i>';
+        }
+      }
+      d.innerHTML = p; o.appendChild(d);
+      setTimeout(()=>d.remove(), 2100);
     }
-    function elves(){
-      if(busy || document.hidden) return schedule();
-      busy = true;
-      const el = document.createElement("div");
-      el.className = "elf-scene";
-      el.innerHTML = ELVES;
-      document.body.appendChild(el);
-      setTimeout(()=>{ el.remove(); busy = false; schedule(); }, 11200);
+    const rise = H*0.58;
+    const r = document.createElement("div"); r.className = "ny-rocket"; r.style.setProperty("--rise", rise+"px"); o.appendChild(r);
+    setTimeout(()=>{
+      r.remove();
+      const cx = W/2, cy = H - rise - 20;
+      boom(cx, cy, Math.min(260, W*.22), 44, true);
+      const t = document.createElement("div"); t.className = "ny-hello";
+      t.innerHTML = '¡Feliz 2027!<small>Novah te desea un excelente año</small>';
+      t.style.top = (cy/H*100)+"%";
+      o.appendChild(t);
+      setTimeout(()=>boom(W*.22, H*.32, 150, 30, false), 500);
+      setTimeout(()=>boom(W*.78, H*.30, 150, 30, false), 800);
+      setTimeout(()=>boom(W*.4, H*.2, 120, 26, false), 1200);
+      setTimeout(()=>boom(W*.62, H*.22, 120, 26, false), 1500);
+      setTimeout(()=>o.remove(), 5200);
+    }, 760);
+  };
+
+  // ===== Año Nuevo: confeti, luces y fuegos artificiales =====
+  (function(){
+    const PH = document.documentElement.classList.contains("phone");
+    const RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cols = ["#ffd23f","#ff4f8b","#27c7e8","#ffffff","#8a5cf5","#3ddc97","#ff8a3d"];
+    const layer = document.getElementById("ny-layer");
+    let h = "";
+    const N = PH ? 9 : 44;
+    for(let i=0;i<N;i++){
+      const w = 5+Math.random()*4;
+      h += '<span class="conf'+(i%3===0?' dot':'')+'" style="--x:'+(Math.random()*100).toFixed(1)+'%;--w:'+w.toFixed(0)+'px;--h:'+(i%3===0?w:w*1.8).toFixed(0)+'px;--c:'+cols[i%cols.length]+';--d:'+(8+Math.random()*7).toFixed(1)+'s;--sw:'+(10+Math.random()*30).toFixed(0)+'px;--dl:-'+(Math.random()*12).toFixed(1)+'s"></span>';
     }
-    function schedule(){
-      const next = (count++ === 0) ? elves : (Math.random() < .5 ? santa : elves);
-      setTimeout(next, count === 1 ? rnd(8000, 14000) : rnd(25000, 55000));
+    layer.innerHTML = h;
+    const L = document.getElementById("ny-lights");
+    const n = PH ? 9 : Math.max(12, Math.round(window.innerWidth/48));
+    const fl = ["#ff4f8b","#ffd23f","#27c7e8","#8a5cf5","#3ddc97","#ff8a3d"];
+    let st = "";
+    for(let i=0;i<n;i++){
+      const m = 6 + Math.round(Math.sin(i/(n-1)*Math.PI)*16);
+      st += '<span class="ny-flag" style="--c:'+fl[i%fl.length]+';--m:'+m+'px;--r:'+((i%2?4:-4))+'deg"></span>';
     }
-    setTimeout(santa, 12000);   // primera aparición: Santa; después se alternan al azar
+    L.innerHTML = st;
+    if(PH || RM) return;
+    // fuegos artificiales ocasionales (solo computadora)
+    const hero = document.querySelector(".hero");
+    function burst(){
+      if(document.hidden || !hero) return;
+      const r = hero.getBoundingClientRect();
+      if(r.bottom < 0 || r.top > window.innerHeight) return;
+      const d = document.createElement("div");
+      d.className = "ny-burst";
+      d.style.left = (12 + Math.random()*76).toFixed(0)+"%";
+      d.style.top = (22 + Math.random()*40).toFixed(0)+"%";
+      const c = cols[Math.floor(Math.random()*cols.length)];
+      let p = "";
+      for(let i=0;i<18;i++){
+        const a = i/18*Math.PI*2, R = 38+Math.random()*26;
+        p += '<i style="--c:'+c+';--dx:'+(Math.cos(a)*R).toFixed(0)+'px;--dy:'+(Math.sin(a)*R).toFixed(0)+'px"></i>';
+      }
+      d.innerHTML = p;
+      hero.appendChild(d);
+      setTimeout(()=>d.remove(), 1700);
+    }
+    setInterval(burst, 2600);
+    setTimeout(burst, 1500);
   })();
+
 
   (function(){
     const msgs = document.querySelectorAll("#ship-bar .ship-msg");
@@ -3021,7 +3028,7 @@
     const l = document.getElementById("loader");
     if(!l) return;
     const wait = Math.max(0, 1600 - (Date.now() - (window.__loaderStart||0)));
-    setTimeout(()=>{ l.classList.add("done"); clearInterval(window.__factTimer); setTimeout(()=>l.remove(), 700); }, wait);
+    setTimeout(()=>{ l.classList.add("done"); clearInterval(window.__factTimer); setTimeout(()=>l.remove(), 700); if(window.__nyIntro) window.__nyIntro(); }, wait);
   }
   setTimeout(hideLoader, 15000); // por seguridad
 
