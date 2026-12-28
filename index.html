@@ -20,7 +20,7 @@
   gtag('js', new Date());
   gtag('config', 'G-NZ2F1S4XTE');
 </script>
-<title>Novah — Camisetas de fútbol</title>
+<title>Novah — Jerseys de deportes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -188,25 +188,26 @@
     color:rgba(255,253,248,0.6);
   }
   .wholesale-banner{
-    display:flex;
+    display:inline-flex;
     align-items:center;
-    gap:14px;
+    gap:10px;
     flex-wrap:wrap;
-    margin-top:30px;
-    padding:14px 18px;
+    max-width:520px;
+    margin-top:22px;
+    padding:8px 12px;
     background:rgba(200,153,46,0.12);
     border:1px solid rgba(200,153,46,0.5);
     border-radius:10px;
   }
   .wholesale-icon{
-    font-size:22px;
+    font-size:18px;
     flex:none;
   }
   .wholesale-banner p{
     margin:0;
     flex:1;
-    min-width:180px;
-    font-size:14px;
+    min-width:160px;
+    font-size:12.5px;
     line-height:1.4;
     color:var(--white);
   }
@@ -219,8 +220,8 @@
     color:var(--pitch-deep);
     text-decoration:none;
     font-weight:700;
-    font-size:13px;
-    padding:9px 18px;
+    font-size:12px;
+    padding:7px 14px;
     border-radius:100px;
     white-space:nowrap;
   }
@@ -1007,6 +1008,19 @@
   @keyframes ballBounce{ 0%,100%{ transform:translateY(34px); } 50%{ transform:translateY(-6px); } }
   @keyframes shadowPulse{ 0%,100%{ transform:scale(1); opacity:.35; } 50%{ transform:scale(.55); opacity:.15; } }
 
+  /* ---------- DEPORTES ---------- */
+  .sport-nav{ display:flex; gap:10px; flex-wrap:wrap; margin:18px 0 6px; }
+  .sport-btn{ appearance:none; cursor:pointer; font-family:'Anton',sans-serif; font-size:20px; letter-spacing:.06em; padding:9px 26px; border-radius:999px; border:2px solid rgba(255,253,248,.55); background:rgba(0,0,0,.22); color:#fffdf8; transition:background .2s,color .2s,transform .15s; }
+  .sport-btn:hover{ background:rgba(255,253,248,.16); }
+  .sport-btn.active{ background:#dcae4a; border-color:#dcae4a; color:#14210f; transform:translateY(-1px); }
+  .hero[data-sport="nfl"]{ background:radial-gradient(ellipse at 50% 35%, #4f8a3c 0%, #356b2b 42%, #234a1e 78%, #142d12 100%); }
+  .hero[data-sport="nhl"]{ background:radial-gradient(ellipse at 50% 35%, #5b8fb8 0%, #3a6c97 42%, #264b70 78%, #162e49 100%); }
+  .hero[data-sport="nba"]{ background:radial-gradient(ellipse at 50% 35%, #c58a4d 0%, #9c6431 42%, #6e4220 78%, #442712 100%); }
+  .hero[data-sport="nhl"] .pitch-bg .chalk, .hero[data-sport="nhl"] .pitch-bg .chalk-o{ stroke:rgba(255,255,255,.55); }
+  .hero:not([data-sport="futbol"]) .fut-only{ display:none; }
+  .pitch-bg .red{ stroke:rgba(255,120,110,.7) !important; }
+  .pitch-bg .blue{ stroke:rgba(150,200,255,.75) !important; }
+  @media (max-width:640px){ .sport-nav{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; } .sport-btn{ font-size:16px; padding:9px 4px; text-align:center; } }
   /* ---------- AÑO NUEVO ---------- */
   .ny-layer{ position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden; }
   .conf{ position:absolute; top:-16px; left:var(--x); width:var(--w); height:var(--h); background:var(--c); opacity:.9; border-radius:2px; will-change:transform; animation:confFall var(--d) linear infinite; animation-delay:var(--dl); }
@@ -1093,7 +1107,7 @@
 <div id="loader" role="status" aria-live="polite">
   <div class="ld-brand">NOVAH</div>
   <div class="ld-stage" id="ld-stage"></div>
-  <div class="ld-text">Cargando camisetas…</div>
+  <div class="ld-text">Cargando jerseys…</div>
   <div class="ld-wait">📱 En celulares las camisetas pueden tardar un poco más en cargar. ¡Gracias por tu paciencia! 🙏</div>
   <div class="ld-fact" id="ld-fact"></div>
 </div>
@@ -1118,40 +1132,7 @@
     </defs>
     <rect width="1200" height="600" filter="url(#chalkGrain)"/>
 
-    <!-- media cancha con círculo central -->
-    <line class="chalk" x1="600" y1="20" x2="600" y2="580" filter="url(#chalkRough)"/>
-    <circle class="chalk-o" cx="600" cy="300" r="80" filter="url(#chalkRough)"/>
-    <circle class="chalk" cx="600" cy="300" r="3" filter="url(#chalkRough)"/>
-
-    <!-- esquinas tipo pizarra táctica -->
-    <path class="corner" d="M40,30 A18,18 0 0 1 58,48" filter="url(#chalkRough)"/>
-    <path class="corner" d="M1160,30 A18,18 0 0 0 1142,48" filter="url(#chalkRough)"/>
-    <path class="corner" d="M40,570 A18,18 0 0 0 58,552" filter="url(#chalkRough)"/>
-    <path class="corner" d="M1160,570 A18,18 0 0 1 1142,552" filter="url(#chalkRough)"/>
-
-    <!-- jugadas: flechas curvas punteadas -->
-    <path class="chalk-dash" d="M760,150 Q860,110 950,160" filter="url(#chalkRough)"/>
-    <path class="chalk-dash" d="M840,220 Q880,300 850,380" filter="url(#chalkRough)"/>
-    <path class="chalk-dash" d="M700,420 Q800,460 900,400" filter="url(#chalkRough)"/>
-    <path class="chalk" d="M950,330 L1010,270" filter="url(#chalkRough)"/>
-    <path class="chalk" d="M1005,265 l14,-3 l-3,14" filter="url(#chalkRough)"/>
-    <path class="chalk" d="M955,165 l14,4 l-9,12" filter="url(#chalkRough)"/>
-
-    <!-- X y O de jugadores dispersos -->
-    <g class="chalk-x" filter="url(#chalkRough)">
-      <path d="M700,120 l16,16 M716,120 l-16,16"/>
-      <path d="M1020,110 l16,16 M1036,110 l-16,16"/>
-      <path d="M1080,240 l16,16 M1096,240 l-16,16"/>
-      <path d="M950,400 l16,16 M966,400 l-16,16"/>
-      <path d="M1090,480 l16,16 M1106,480 l-16,16"/>
-      <path d="M760,470 l16,16 M776,470 l-16,16"/>
-    </g>
-    <g filter="url(#chalkRough)">
-      <circle class="chalk-o" cx="880" cy="90" r="11"/>
-      <circle class="chalk-o" cx="1120" cy="170" r="11"/>
-      <circle class="chalk-o" cx="1000" cy="470" r="11"/>
-      <circle class="chalk-o" cx="820" cy="330" r="11"/>
-    </g>
+    <g id="hero-art"></g>
   </svg>
   <div class="ny-lights" id="ny-lights" aria-hidden="true"></div>
   <div class="ny-toast" aria-hidden="true">
@@ -1200,19 +1181,19 @@
         </button>
       </div>
     </div>
-    <h1>Camisetas de fútbol,<br>de cualquier época.</h1>
-    <p>Retro, actuales y selecciones. Elige tu camiseta y arma tu pedido directo por WhatsApp.</p>
+    <h1>Jerseys de deportes,<br>de cualquier época.</h1>
+    <p>Fútbol, NFL, NHL y NBA. Elige tu jersey y arma tu pedido directo por WhatsApp.</p>
+    <div class="sport-nav" id="sport-nav" role="tablist" aria-label="Deporte"></div>
     <div class="hero-stats">
-      <div><strong id="stat-total">0</strong><span>Camisetas</span></div>
-      <div><strong>5</strong><span>Colecciones</span></div>
-      <div><strong>3</strong><span>Regiones</span></div>
+      <div><strong id="stat-total">0</strong><span>Jerseys</span></div>
+      <div class="fut-only"><strong>5</strong><span>Colecciones</span></div>
+      <div class="fut-only"><strong>3</strong><span>Regiones</span></div>
     </div>
-    <div class="wholesale-banner">
+    <div class="wholesale-banner fut-only">
       <span class="wholesale-icon">👕</span>
       <p>Novah también viste a tu equipo — contáctanos para cotizar. <strong>Precio MAYOREO.</strong></p>
       <div class="wholesale-actions">
         <a class="wholesale-btn" href="https://wa.me/5586760070?text=Hola%20Novah%2C%20quiero%20cotizar%20camisetas%20al%20mayoreo%20para%20mi%20equipo." target="_blank" rel="noopener">Cotizar</a>
-        <button type="button" class="wholesale-btn alt" id="uniforms-btn">Uniformes</button>
       </div>
     </div>
   </div>
@@ -1291,6 +1272,10 @@
     <div class="field">
       <label>Precio (MXN)</label>
       <input type="number" id="f-price" placeholder="999">
+    </div>
+    <div class="field">
+      <label>Deporte</label>
+      <select id="f-sport"></select>
     </div>
     <div class="field">
       <label>Colección</label>
@@ -1513,6 +1498,17 @@
     { id: "selecciones", label: "Selecciones", hasRegions: false },
     { id: "selecciones-retro", label: "Selecciones retro", hasRegions: false },
   ];
+  const SPORTS = [
+    { id:"futbol", label:"Fútbol", cats: CATEGORIES },
+    { id:"nfl", label:"NFL", cats:[ {id:"nfl-retro",label:"Retro",hasRegions:false}, {id:"nfl-actuales",label:"Actuales",hasRegions:false} ] },
+    { id:"nhl", label:"NHL", cats:[ {id:"nhl-retro",label:"Retro",hasRegions:false}, {id:"nhl-actuales",label:"Actuales",hasRegions:false} ] },
+    { id:"nba", label:"NBA", cats:[ {id:"nba-retro",label:"Retro",hasRegions:false}, {id:"nba-actuales",label:"Actuales",hasRegions:false} ] }
+  ];
+  const ALLCATS = SPORTS.reduce((a,sp)=>a.concat(sp.cats), []);
+  function sportOfCat(cat){ const sp = SPORTS.find(x=>x.cats.some(c=>c.id===cat)); return sp ? sp.id : "futbol"; }
+  let activeSport = "futbol";
+  function curSport(){ return SPORTS.find(x=>x.id===activeSport); }
+
   const REGIONS = [
     { id: "europa", label: "Europa" },
     { id: "america", label: "América" },
@@ -1567,7 +1563,7 @@
     { id:"p32", cat:"selecciones", region:null, name:"La Celeste Local", meta:"Selección nacional", price:1029, colors:["#75aadb","#f5f1e8"], num:"9" },
   ];
 
-  const QUOTES = [
+  const QUOTES_FUT = [
     { text: "La pelota no se mancha.", author: "Diego Maradona" },
     { text: "Jugar al fútbol es muy sencillo, pero jugar un fútbol sencillo es lo más difícil que hay.", author: "Johan Cruyff" },
     { text: "Ningún jugador es tan bueno como todos juntos.", author: "Alfredo Di Stéfano" },
@@ -1579,11 +1575,63 @@
     { text: "No vine a ser uno más, vine a dejar huella.", author: "Neymar Jr." },
     { text: "Salid y disfrutad.", author: "Johan Cruyff" },
   ];
+  const QUOTES_NFL = [
+    { text: "Ganar no lo es todo, es lo único.", author: "Vince Lombardi" },
+    { text: "Si quieres ganar, haz las cosas ordinarias mejor que cualquier otro las hace, día tras día.", author: "Chuck Noll" },
+    { text: "Un campeón es simplemente alguien que no se rindió cuando los otros querían.", author: "Tom Landry" },
+    { text: "Sin autodisciplina, el éxito es imposible. Punto.", author: "Lou Holtz" },
+    { text: "La única medida del éxito que tiene nuestra sociedad es ser campeón. Nadie recuerda nada más.", author: "John Madden" },
+    { text: "Hoy haré cosas que otros no harán, para mañana lograr lo que otros no pueden.", author: "Jerry Rice" },
+    { text: "Ganar no significa sacarle ventaja a otros. Es sacarse ventaja a uno mismo.", author: "Roger Staubach" },
+    { text: "Cuando ganas, nada duele.", author: "Joe Namath" },
+    { text: "Toma 20 años construir una reputación y 5 minutos destruirla.", author: "Peyton Manning" },
+    { text: "Cuando ganes no digas nada, cuando pierdas di menos.", author: "Paul Brown" },
+    { text: "Nadie que haya dado su máximo se ha arrepentido de ello.", author: "George Halas" },
+    { text: "No importa lo que pase, nunca te rindas. Siempre cree en ti mismo y en tus capacidades.", author: "Patrick Mahomes" },
+  ];
+  const QUOTES_NBA = [
+    { text: "He fallado más de 9,000 tiros en mi carrera. He perdido casi 300 partidos… He fallado una y otra vez en mi vida. Y es por eso que tengo éxito.", author: "Michael Jordan" },
+    { text: "El talento gana juegos, pero el trabajo en equipo y la inteligencia ganan campeonatos.", author: "Michael Jordan" },
+    { text: "Si te rindes una sola vez, se convierte en un hábito. ¡Nunca te rindas!", author: "Michael Jordan" },
+    { text: "Debes esperar cosas de ti mismo antes de que las puedas hacer.", author: "Michael Jordan" },
+    { text: "Los héroes vienen y van, pero las leyendas son para siempre.", author: "Kobe Bryant" },
+    { text: "Si no tienes miedo de fracasar, probablemente vas a tener éxito.", author: "Kobe Bryant" },
+    { text: "Si tú no crees en ti, entonces nadie más lo hará.", author: "Kobe Bryant" },
+    { text: "Las grandes cosas provienen del trabajo duro y la perseverancia. Sin excusas.", author: "Kobe Bryant" },
+    { text: "El éxito no es un accidente. El éxito es una elección.", author: "Stephen Curry" },
+    { text: "Si quieres algo, debes insistir hasta el final.", author: "Larry Bird" },
+    { text: "Cada hora que no paso en el gimnasio sé que hay alguien entrenando para derribarme.", author: "Karl Malone" },
+    { text: "Si das tu máximo, no tienes de qué avergonzarte. Una derrota no es una desgracia.", author: "Dirk Nowitzki" },
+    { text: "Tienes que ser capaz de aceptar el fracaso para mejorar.", author: "LeBron James" },
+  ];
+  const QUOTES_NHL = [
+    { text: "Patino hacia donde va a estar el disco, no hacia donde ha estado.", author: "Wayne Gretzky" },
+    { text: "Fallas el 100% de los tiros que no haces.", author: "Wayne Gretzky" },
+    { text: "Ganaremos esta noche.", author: "Mark Messier" },
+    { text: "No pude oír lo que dijo Jeremy, porque tengo mis dos anillos de la Stanley Cup tapándome los oídos.", author: "Patrick Roy" },
+    { text: "Todos los jugadores de hockey son bilingües: hablan inglés y groserías.", author: "Gordie Howe" },
+    { text: "Juego en una posición donde se cometen errores. Los únicos que no los cometen en un partido de hockey son los espectadores.", author: "Martin Brodeur" },
+    { text: "Olvídate del estilo; preocúpate por los resultados.", author: "Bobby Orr" },
+    { text: "Ganen esta noche y caminaremos juntos para siempre.", author: "Fred Shero" },
+    { text: "Los grandes momentos nacen de grandes oportunidades.", author: "Herb Brooks" },
+    { text: "No tienen suficiente talento para ganar solo con talento.", author: "Herb Brooks" },
+    { text: "Es un gran día para el hockey.", author: "Bob Johnson" },
+    { text: "En el hockey no hay nada tan incierto como algo seguro.", author: "Scotty Bowman" },
+    { text: "Jugar a lo seguro es la muerte.", author: "John Tortorella" },
+    { text: "Me alegra haber sido elegido número uno en el draft, porque nadie recuerda al número dos.", author: "Alexandre Daigle" },
+  ];
+  const QUOTES_BY = { futbol: QUOTES_FUT, nfl: QUOTES_NFL, nhl: QUOTES_NHL, nba: QUOTES_NBA };
+  function curQuotes(){ return QUOTES_BY[activeSport] || []; }
   let quoteIndex = 0;
   let quoteTimer = null;
 
   function renderQuote(){
-    const q = QUOTES[quoteIndex];
+    const list = curQuotes();
+    const box = document.getElementById("quote-box");
+    if(!list.length){ box.style.display = "none"; return; }
+    box.style.display = "";
+    if(quoteIndex >= list.length) quoteIndex = 0;
+    const q = list[quoteIndex];
     const textEl = document.getElementById("quote-text");
     const authorEl = document.getElementById("quote-author");
     textEl.classList.remove("show");
@@ -1599,7 +1647,7 @@
   function startQuoteRotation(){
     renderQuote();
     quoteTimer = setInterval(()=>{
-      quoteIndex = (quoteIndex + 1) % QUOTES.length;
+      quoteIndex = (quoteIndex + 1) % Math.max(1, curQuotes().length);
       renderQuote();
     }, 10000);
   }
@@ -1706,6 +1754,9 @@
   const fMeta = document.getElementById("f-meta");
   const fPrice = document.getElementById("f-price");
   const fCat = document.getElementById("f-cat");
+  const fSport = document.getElementById("f-sport");
+  fSport.innerHTML = SPORTS.map(sp=>`<option value="${sp.id}">${sp.label}</option>`).join("");
+  function fillCats(){ fCat.innerHTML = SPORTS.find(x=>x.id===fSport.value).cats.map(c=>`<option value="${c.id}">${c.label}</option>`).join(""); }
   const fRegionWrap = document.getElementById("f-region-wrap");
   const fRegion = document.getElementById("f-region");
   const imgPreview = document.getElementById("img-preview");
@@ -2096,14 +2147,146 @@
     });
   }
 
+  function updateStat(){
+    const n = PRODUCTS.filter(p => sportOfCat(p.cat) === activeSport).length;
+    const el = document.getElementById("stat-total"); if(el) el.textContent = n;
+  }
+
+  // ---- Deportes: selector y fondo del hero
+  const HERO_ART = {
+    futbol: `    <!-- media cancha con círculo central -->
+    <line class="chalk" x1="600" y1="20" x2="600" y2="580" filter="url(#chalkRough)"/>
+    <circle class="chalk-o" cx="600" cy="300" r="80" filter="url(#chalkRough)"/>
+    <circle class="chalk" cx="600" cy="300" r="3" filter="url(#chalkRough)"/>
+
+    <!-- esquinas tipo pizarra táctica -->
+    <path class="corner" d="M40,30 A18,18 0 0 1 58,48" filter="url(#chalkRough)"/>
+    <path class="corner" d="M1160,30 A18,18 0 0 0 1142,48" filter="url(#chalkRough)"/>
+    <path class="corner" d="M40,570 A18,18 0 0 0 58,552" filter="url(#chalkRough)"/>
+    <path class="corner" d="M1160,570 A18,18 0 0 1 1142,552" filter="url(#chalkRough)"/>
+
+    <!-- jugadas: flechas curvas punteadas -->
+    <path class="chalk-dash" d="M760,150 Q860,110 950,160" filter="url(#chalkRough)"/>
+    <path class="chalk-dash" d="M840,220 Q880,300 850,380" filter="url(#chalkRough)"/>
+    <path class="chalk-dash" d="M700,420 Q800,460 900,400" filter="url(#chalkRough)"/>
+    <path class="chalk" d="M950,330 L1010,270" filter="url(#chalkRough)"/>
+    <path class="chalk" d="M1005,265 l14,-3 l-3,14" filter="url(#chalkRough)"/>
+    <path class="chalk" d="M955,165 l14,4 l-9,12" filter="url(#chalkRough)"/>
+
+    <!-- X y O de jugadores dispersos -->
+    <g class="chalk-x" filter="url(#chalkRough)">
+      <path d="M700,120 l16,16 M716,120 l-16,16"/>
+      <path d="M1020,110 l16,16 M1036,110 l-16,16"/>
+      <path d="M1080,240 l16,16 M1096,240 l-16,16"/>
+      <path d="M950,400 l16,16 M966,400 l-16,16"/>
+      <path d="M1090,480 l16,16 M1106,480 l-16,16"/>
+      <path d="M760,470 l16,16 M776,470 l-16,16"/>
+    </g>
+    <g filter="url(#chalkRough)">
+      <circle class="chalk-o" cx="880" cy="90" r="11"/>
+      <circle class="chalk-o" cx="1120" cy="170" r="11"/>
+      <circle class="chalk-o" cx="1000" cy="470" r="11"/>
+      <circle class="chalk-o" cx="820" cy="330" r="11"/>
+    </g>
+`,
+    nfl: `
+    <rect x="598" y="36" width="584" height="528" rx="6" class="chalk" filter="url(#chalkRough)"/>
+    <g filter="url(#chalkRough)">
+      <path class="chalk" d="M680,36V564M760,36V564M840,36V564M920,36V564M1000,36V564M1080,36V564"/>
+      <path class="chalk" d="M720,190v14M720,396v14M800,190v14M800,396v14M880,190v14M880,396v14M960,190v14M960,396v14M1040,190v14M1040,396v14"/>
+      <path class="chalk" d="M1182,300h-34M1148,262v76M1148,262v-44M1148,338v44"/>
+    </g>
+    <g filter="url(#chalkRough)">
+      <path class="chalk-dash" d="M760,400Q800,310 900,300"/>
+      <path class="chalk-dash" d="M740,190Q850,150 940,230"/>
+      <path class="chalk-dash" d="M880,480Q960,470 1010,410"/>
+      <path class="chalk" d="M700,470V400L780,350"/>
+      <path class="chalk" d="M768,346l14,6l-12,10"/>
+      <path class="chalk" d="M930,225l12,10l-14,4"/>
+      <path class="chalk" d="M895,292l14,8l-14,8"/>
+    </g>
+    <g class="chalk-x" filter="url(#chalkRough)">
+      <path d="M692,292l14,14M706,292l-14,14"/><path d="M692,332l14,14M706,332l-14,14"/><path d="M692,252l14,14M706,252l-14,14"/>
+      <path d="M1030,120l14,14M1044,120l-14,14"/><path d="M1090,500l14,14M1104,500l-14,14"/>
+    </g>
+    <g filter="url(#chalkRough)"><circle class="chalk-o" cx="860" cy="290" r="10"/><circle class="chalk-o" cx="860" cy="340" r="10"/><circle class="chalk-o" cx="1000" cy="160" r="10"/><circle class="chalk-o" cx="1100" cy="340" r="10"/></g>`,
+    nhl: `
+    <g filter="url(#chalkRough)">
+      <rect class="chalk" x="600" y="60" width="570" height="480" rx="150"/>
+      <path class="chalk red" d="M885,60V540"/>
+      <circle class="chalk-o" cx="885" cy="300" r="60"/><circle class="chalk" cx="885" cy="300" r="3"/>
+      <path class="chalk blue" d="M745,64V536M1025,64V536"/>
+      <path class="chalk red" d="M642,110V490M1128,110V490"/>
+      <circle class="chalk-o" cx="690" cy="170" r="36"/><circle class="chalk" cx="690" cy="170" r="3"/>
+      <circle class="chalk-o" cx="690" cy="430" r="36"/><circle class="chalk" cx="690" cy="430" r="3"/>
+      <circle class="chalk-o" cx="1080" cy="170" r="36"/><circle class="chalk" cx="1080" cy="170" r="3"/>
+      <circle class="chalk-o" cx="1080" cy="430" r="36"/><circle class="chalk" cx="1080" cy="430" r="3"/>
+      <path class="chalk" d="M642,266A36,36 0 0 1 642,334M1128,266A36,36 0 0 0 1128,334"/>
+      <path class="chalk" d="M630,282h12v36h-12M1140,282h-12v36h12"/>
+    </g>
+    <g filter="url(#chalkRough)">
+      <path class="chalk-dash" d="M780,400Q840,330 940,350"/>
+      <path class="chalk-dash" d="M800,200Q900,170 980,240"/>
+      <path class="chalk" d="M1010,400L1090,310"/>
+      <path class="chalk" d="M1082,309l12,-2l-3,13"/>
+      <path class="chalk" d="M968,236l14,6l-12,9"/>
+      <path class="chalk" d="M930,346l12,-2l-8,-12" />
+    </g>
+    <g class="chalk-x" filter="url(#chalkRough)"><path d="M770,270l14,14M784,270l-14,14"/><path d="M960,300l14,14M974,300l-14,14"/><path d="M1060,260l14,14M1074,260l-14,14"/></g>
+    <g filter="url(#chalkRough)"><circle class="chalk-o" cx="820" cy="340" r="10"/><circle class="chalk-o" cx="1000" cy="370" r="10"/><circle class="chalk-o" cx="940" cy="200" r="10"/></g>`,
+    nba: `
+    <g filter="url(#chalkRough)">
+      <rect class="chalk" x="600" y="50" width="572" height="500"/>
+      <rect class="chalk" x="930" y="215" width="242" height="170"/>
+      <path class="chalk" d="M930,215v170"/>
+      <path class="chalk-o" d="M930,230A70,70 0 0 0 930,370"/>
+      <path class="chalk-dash" d="M930,230A70,70 0 0 1 930,370"/>
+      <path class="chalk" d="M1172,100H1070A230,200 0 0 0 1070,500H1172"/>
+      <path class="chalk" d="M1150,270v60"/>
+      <circle class="chalk-o" cx="1130" cy="300" r="12"/>
+      <path class="chalk" d="M1150,300h-8"/>
+      <path class="chalk" d="M1130,255A45,45 0 0 0 1130,345"/>
+      <path class="chalk" d="M600,240A60,60 0 0 1 600,360"/>
+    </g>
+    <g filter="url(#chalkRough)">
+      <path class="chalk-dash" d="M700,430Q780,330 900,320"/>
+      <path class="chalk-dash" d="M720,160Q860,130 960,230"/>
+      <path class="chalk-dash" d="M860,470Q980,480 1040,400"/>
+      <path class="chalk" d="M1000,440L1060,370"/>
+      <path class="chalk" d="M1052,369l12,-3l-2,13"/>
+      <path class="chalk" d="M892,314l14,6l-14,8"/>
+      <path class="chalk" d="M952,226l10,12l-14,2"/>
+    </g>
+    <g class="chalk-x" filter="url(#chalkRough)"><path d="M820,250l14,14M834,250l-14,14"/><path d="M1000,170l14,14M1014,170l-14,14"/><path d="M1090,440l14,14M1104,440l-14,14"/></g>
+    <g filter="url(#chalkRough)"><circle class="chalk-o" cx="760" cy="360" r="10"/><circle class="chalk-o" cx="900" cy="440" r="10"/><circle class="chalk-o" cx="1040" cy="300" r="10"/></g>`
+  };
+  const heroEl = document.querySelector(".hero");
+  const heroArt = document.getElementById("hero-art");
+  const sportNav = document.getElementById("sport-nav");
+  function applySport(){
+    heroEl.setAttribute("data-sport", activeSport);
+    heroArt.innerHTML = HERO_ART[activeSport];
+    sportNav.innerHTML = SPORTS.map(sp => `<button type="button" class="sport-btn ${sp.id===activeSport?'active':''}" data-sport="${sp.id}" role="tab" aria-selected="${sp.id===activeSport}">${sp.label}</button>`).join("");
+    sportNav.querySelectorAll(".sport-btn").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        if(btn.dataset.sport === activeSport) return;
+        activeSport = btn.dataset.sport;
+        activeCat = curSport().cats[0].id;
+        activeRegion = curSport().cats[0].hasRegions ? "europa" : null;
+        if(searchQuery){ searchQuery = ""; searchInput.value = ""; searchClear.style.display = "none"; }
+        applySport(); updateStat(); quoteIndex = 0; renderQuote(); renderTabs(); renderSubtabs(); renderGrid();
+      });
+    });
+  }
+
   function renderTabs(){
-    tabsEl.innerHTML = CATEGORIES.map(c => `
+    tabsEl.innerHTML = curSport().cats.map(c => `
       <button class="tab ${c.id===activeCat ? 'active':''}" data-cat="${c.id}">${c.label}</button>
     `).join("");
     tabsEl.querySelectorAll(".tab").forEach(btn=>{
       btn.addEventListener("click", ()=>{
         activeCat = btn.dataset.cat;
-        const cfg = CATEGORIES.find(c=>c.id===activeCat);
+        const cfg = ALLCATS.find(c=>c.id===activeCat);
         activeRegion = cfg.hasRegions ? "europa" : null;
         if(searchQuery){
           searchQuery = "";
@@ -2118,7 +2301,7 @@
   }
 
   function renderSubtabs(){
-    const cfg = CATEGORIES.find(c=>c.id===activeCat);
+    const cfg = ALLCATS.find(c=>c.id===activeCat);
     if(!cfg.hasRegions){
       subtabsEl.classList.add("hidden");
       subtabsEl.innerHTML = "";
@@ -2147,23 +2330,23 @@
     let items;
     if(searchQuery){
       const q = normalizeText(searchQuery);
-      items = PRODUCTS.filter(p => CATEGORIES.some(c => c.id === p.cat) && normalizeText(p.name + " " + p.meta).includes(q));
+      items = PRODUCTS.filter(p => ALLCATS.some(c => c.id === p.cat) && normalizeText(p.name + " " + p.meta).includes(q));
       headingEl.textContent = `Resultados para "${searchQuery}"`;
       subtabsEl.classList.add("hidden");
       subtabsEl.innerHTML = "";
     } else {
-      const cfg = CATEGORIES.find(c=>c.id===activeCat);
-      headingEl.textContent = cfg.label;
+      const cfg = ALLCATS.find(c=>c.id===activeCat);
+      headingEl.textContent = activeSport==="futbol" ? cfg.label : (curSport().label + " · " + cfg.label);
       items = PRODUCTS.filter(p => p.cat === activeCat);
       if(cfg.hasRegions){
         items = items.filter(p => p.region === activeRegion);
       }
       renderSubtabs();
     }
-    countEl.textContent = `${items.length} camiseta${items.length===1?'':'s'}`;
+    countEl.textContent = `${items.length} jersey${items.length===1?'':'s'}`;
 
     // Mostrar de 12 en 12 para que cargue ligero (en modo edición se muestran todas)
-    const gkey = searchQuery + "|" + activeCat + "|" + activeRegion;
+    const gkey = searchQuery + "|" + activeSport + "|" + activeCat + "|" + activeRegion;
     if(gkey !== GRID_KEY){ GRID_KEY = gkey; GRID_LIMIT = 12; }
     const total = items.length;
     if(!editMode) items = items.slice(0, GRID_LIMIT);
@@ -2346,7 +2529,7 @@
     editingId = id;
     pendingImages = [];
     fImage.value = "";
-    const cfg = CATEGORIES.find(c=>c.id===activeCat);
+    const cfg = ALLCATS.find(c=>c.id===activeCat);
 
     if(id){
       const p = PRODUCTS.find(x=>x.id===id);
@@ -2354,6 +2537,7 @@
       fName.value = p.name;
       fMeta.value = p.meta;
       fPrice.value = p.price;
+      fSport.value = sportOfCat(p.cat); fillCats();
       fCat.value = p.cat;
       fRegion.value = p.region || "europa";
       if(!(p.images && p.images.length) && p.thumbs && p.thumbs.length) toast("Cargando fotos…");
@@ -2364,6 +2548,7 @@
       fName.value = "";
       fMeta.value = "";
       fPrice.value = "";
+      fSport.value = activeSport; fillCats();
       fCat.value = activeCat;
       fRegion.value = activeRegion || "europa";
       modalDeleteBtn.style.display = "none";
@@ -2374,11 +2559,12 @@
   }
 
   function toggleRegionField(){
-    const cfg = CATEGORIES.find(c=>c.id===fCat.value);
+    const cfg = ALLCATS.find(c=>c.id===fCat.value);
     fRegionWrap.style.display = cfg.hasRegions ? "block" : "none";
   }
 
   fCat.addEventListener("change", toggleRegionField);
+  fSport.addEventListener("change", ()=>{ fillCats(); toggleRegionField(); });
 
   fImage.addEventListener("change", async ()=>{
     const files = Array.from(fImage.files || []);
@@ -2404,7 +2590,7 @@
     if(!ok) return;
     try{ await deleteProductRemote(editingId); } catch(e){ return; }
     PRODUCTS = PRODUCTS.filter(p => p.id !== editingId);
-    document.getElementById("stat-total").textContent = PRODUCTS.length;
+    updateStat();
     modalOverlay.classList.remove("open");
     toast("Camiseta eliminada");
     renderGrid();
@@ -2415,7 +2601,7 @@
     const meta = fMeta.value.trim();
     const price = parseInt(fPrice.value, 10);
     const cat = fCat.value;
-    const cfg = CATEGORIES.find(c=>c.id===cat);
+    const cfg = ALLCATS.find(c=>c.id===cat);
     const region = cfg.hasRegions ? fRegion.value : null;
 
     if(!name || !meta || !price){
@@ -2444,10 +2630,13 @@
     } catch(e){
       console.error(e); toast("No se pudo guardar el cambio. Intenta de nuevo."); return;
     }
-    document.getElementById("stat-total").textContent = PRODUCTS.length;
+    updateStat();
     modalOverlay.classList.remove("open");
     activeCat = cat;
+    activeSport = sportOfCat(cat);
     if(region) activeRegion = region;
+    applySport();
+    updateStat();
     renderTabs();
     renderSubtabs();
     renderGrid();
@@ -2797,7 +2986,7 @@
     }).join("");
     uniEmpty.style.display = UNIFORMS.length ? "none" : "block";
   }
-  document.getElementById("uniforms-btn").addEventListener("click", async ()=>{
+  (document.getElementById("uniforms-btn") || document.createElement("button")).addEventListener("click", async ()=>{
     uniOverlay.classList.add("open");
     document.getElementById("uni-add").style.display = editMode ? "inline-flex" : "none";
     if(!uniLoaded) await loadUniforms();
@@ -2937,7 +3126,7 @@
     const cols = ["#ffd23f","#ff4f8b","#27c7e8","#ffffff","#8a5cf5","#3ddc97","#ff8a3d"];
     const layer = document.getElementById("ny-layer");
     let h = "";
-    const N = PH ? 9 : 14;
+    const N = PH ? 9 : 8;
     for(let i=0;i<N;i++){
       const w = 5+Math.random()*4;
       h += '<span class="conf'+(i%3===0?' dot':'')+'" style="--x:'+(Math.random()*100).toFixed(1)+'%;--w:'+w.toFixed(0)+'px;--h:'+(i%3===0?w:w*1.8).toFixed(0)+'px;--c:'+cols[i%cols.length]+';--d:'+(8+Math.random()*7).toFixed(1)+'s;--sw:'+(10+Math.random()*30).toFixed(0)+'px;--dl:-'+(Math.random()*12).toFixed(1)+'s"></span>';
@@ -3036,16 +3225,17 @@
     const b = document.getElementById("load-retry"); b.textContent = "Cargando…"; b.disabled = true;
     await loadProducts();
     b.textContent = "Reintentar"; b.disabled = false;
-    document.getElementById("stat-total").textContent = PRODUCTS.length;
+    updateStat();
     renderGrid();
   });
 
   let PASSCODE_READY = Promise.resolve();
   (async function init(){
     // Primero lo más importante: las camisetas. Lo demás carga en segundo plano.
+    applySport();
     PASSCODE_READY = withTimeout(loadPasscode(), 15000).catch(()=>{});
     await loadProducts();
-    document.getElementById("stat-total").textContent = PRODUCTS.length;
+    updateStat();
     renderTabs();
     renderSubtabs();
     renderGrid();
