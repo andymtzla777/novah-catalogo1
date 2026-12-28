@@ -1015,12 +1015,13 @@
   .sport-btn.active{ background:#dcae4a; border-color:#dcae4a; color:#14210f; transform:translateY(-1px); }
   .hero[data-sport="nfl"]{ background:radial-gradient(ellipse at 50% 35%, #4f8a3c 0%, #356b2b 42%, #234a1e 78%, #142d12 100%); }
   .hero[data-sport="nhl"]{ background:radial-gradient(ellipse at 50% 35%, #5b8fb8 0%, #3a6c97 42%, #264b70 78%, #162e49 100%); }
+  .hero[data-sport="mlb"]{ background:radial-gradient(ellipse at 50% 35%, #a8404f 0%, #86303d 42%, #5c1f2a 78%, #3a1119 100%); }
   .hero[data-sport="nba"]{ background:radial-gradient(ellipse at 50% 35%, #c58a4d 0%, #9c6431 42%, #6e4220 78%, #442712 100%); }
   .hero[data-sport="nhl"] .pitch-bg .chalk, .hero[data-sport="nhl"] .pitch-bg .chalk-o{ stroke:rgba(255,255,255,.55); }
   .hero:not([data-sport="futbol"]) .fut-only{ display:none; }
   .pitch-bg .red{ stroke:rgba(255,120,110,.7) !important; }
   .pitch-bg .blue{ stroke:rgba(150,200,255,.75) !important; }
-  @media (max-width:640px){ .sport-nav{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; } .sport-btn{ font-size:16px; padding:9px 4px; text-align:center; } }
+  @media (max-width:640px){ .sport-nav{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; } .sport-btn{ font-size:14px; padding:9px 2px; letter-spacing:.03em; text-align:center; } }
   /* ---------- AÑO NUEVO ---------- */
   .ny-layer{ position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden; }
   .conf{ position:absolute; top:-16px; left:var(--x); width:var(--w); height:var(--h); background:var(--c); opacity:.9; border-radius:2px; will-change:transform; animation:confFall var(--d) linear infinite; animation-delay:var(--dl); }
@@ -1182,7 +1183,7 @@
       </div>
     </div>
     <h1>Jerseys de deportes,<br>de cualquier época.</h1>
-    <p>Fútbol, NFL, NHL y NBA. Elige tu jersey y arma tu pedido directo por WhatsApp.</p>
+    <p>Fútbol, NFL, NHL, NBA y MLB. Elige tu jersey y arma tu pedido directo por WhatsApp.</p>
     <div class="sport-nav" id="sport-nav" role="tablist" aria-label="Deporte"></div>
     <div class="hero-stats">
       <div><strong id="stat-total">0</strong><span>Jerseys</span></div>
@@ -1502,7 +1503,8 @@
     { id:"futbol", label:"Fútbol", cats: CATEGORIES },
     { id:"nfl", label:"NFL", cats:[ {id:"nfl-retro",label:"Retro",hasRegions:false}, {id:"nfl-actuales",label:"Actuales",hasRegions:false} ] },
     { id:"nhl", label:"NHL", cats:[ {id:"nhl-retro",label:"Retro",hasRegions:false}, {id:"nhl-actuales",label:"Actuales",hasRegions:false} ] },
-    { id:"nba", label:"NBA", cats:[ {id:"nba-retro",label:"Retro",hasRegions:false}, {id:"nba-actuales",label:"Actuales",hasRegions:false} ] }
+    { id:"nba", label:"NBA", cats:[ {id:"nba-retro",label:"Retro",hasRegions:false}, {id:"nba-actuales",label:"Actuales",hasRegions:false} ] },
+    { id:"mlb", label:"MLB", cats:[ {id:"mlb-retro",label:"Retro",hasRegions:false}, {id:"mlb-actuales",label:"Actuales",hasRegions:false} ] }
   ];
   const ALLCATS = SPORTS.reduce((a,sp)=>a.concat(sp.cats), []);
   function sportOfCat(cat){ const sp = SPORTS.find(x=>x.cats.some(c=>c.id===cat)); return sp ? sp.id : "futbol"; }
@@ -1620,7 +1622,25 @@
     { text: "Jugar a lo seguro es la muerte.", author: "John Tortorella" },
     { text: "Me alegra haber sido elegido número uno en el draft, porque nadie recuerda al número dos.", author: "Alexandre Daigle" },
   ];
-  const QUOTES_BY = { futbol: QUOTES_FUT, nfl: QUOTES_NFL, nhl: QUOTES_NHL, nba: QUOTES_NBA };
+  const QUOTES_MLB = [
+    { text: "El béisbol es como la iglesia: muchos asisten, pero pocos entienden.", author: "Wes Westrum" },
+    { text: "Nunca dejes que el miedo a poncharte te impida hacer swing.", author: "Babe Ruth" },
+    { text: "Cada strike me acerca más al siguiente jonrón.", author: "Babe Ruth" },
+    { text: "No me importa si es un buen lanzamiento o uno malo, solo quiero golpear la pelota.", author: "Babe Ruth" },
+    { text: "El béisbol está diseñado para romperte el corazón.", author: "A. Bartlett Giamatti" },
+    { text: "Un día sin béisbol es un día desperdiciado.", author: "Ernie Banks" },
+    { text: "Esto no se acaba hasta que se acaba.", author: "Yogi Berra" },
+    { text: "El béisbol es 90% mental, el resto es físico.", author: "Yogi Berra" },
+    { text: "El béisbol no se trata de ser mejor que los demás, sino de ser mejor de lo que eras ayer.", author: "Ken Griffey Jr." },
+    { text: "Puede haber personas que tengan más talento que tú, pero no hay excusa para que alguien trabaje más duro de lo que tú puedes trabajar.", author: "Derek Jeter" },
+    { text: "Me encanta cuando la gente duda de mí, me hace trabajar más duro para probar que se equivocan.", author: "Derek Jeter" },
+    { text: "Cuando me pongo mi uniforme, me siento el hombre más orgulloso de la tierra.", author: "Roberto Clemente" },
+    { text: "La vida me dio un ojo malo, pero un brazo muy bueno.", author: "Julio Urías" },
+    { text: "El esfuerzo no se negocia. Dios me dio el talento, pero yo le pongo el trabajo todos los días.", author: "Randy Arozarena" },
+    { text: "La diferencia entre lo imposible y lo posible radica en la determinación de una persona.", author: "Tommy Lasorda" },
+    { text: "¡No, no, no, no… díganle que no a esa pelota!", author: "Buck Canel" },
+  ];
+  const QUOTES_BY = { futbol: QUOTES_FUT, nfl: QUOTES_NFL, nhl: QUOTES_NHL, nba: QUOTES_NBA, mlb: QUOTES_MLB };
   function curQuotes(){ return QUOTES_BY[activeSport] || []; }
   let quoteIndex = 0;
   let quoteTimer = null;
@@ -2259,6 +2279,31 @@
     </g>
     <g class="chalk-x" filter="url(#chalkRough)"><path d="M820,250l14,14M834,250l-14,14"/><path d="M1000,170l14,14M1014,170l-14,14"/><path d="M1090,440l14,14M1104,440l-14,14"/></g>
     <g filter="url(#chalkRough)"><circle class="chalk-o" cx="760" cy="360" r="10"/><circle class="chalk-o" cx="900" cy="440" r="10"/><circle class="chalk-o" cx="1040" cy="300" r="10"/></g>`
+  ,
+    mlb: `
+    <g filter="url(#chalkRough)">
+      <path class="chalk" d="M890,530L1050,370L890,210L730,370Z"/>
+      <path class="chalk" d="M890,530L1170,250M890,530L610,250"/>
+      <path class="chalk" d="M610,250Q890,-30 1170,250"/>
+      <path class="chalk-dash" d="M778,322Q890,250 1002,322"/>
+      <circle class="chalk-o" cx="890" cy="372" r="16"/><path class="chalk" d="M882,372h16"/>
+      <path class="chalk" d="M1042,362l16,16l-16,16l-16,-16Z"/>
+      <path class="chalk" d="M882,202l16,16l-16,16l-16,-16Z"/>
+      <path class="chalk" d="M722,362l16,16l-16,16l-16,-16Z"/>
+      <path class="chalk" d="M876,520h28v10l-14,12l-14,-12Z"/>
+      <rect class="chalk" x="838" y="506" width="26" height="46"/><rect class="chalk" x="916" y="506" width="26" height="46"/>
+      <path class="chalk-o" d="M840,590A66,66 0 0 1 940,590"/>
+    </g>
+    <g filter="url(#chalkRough)">
+      <path class="chalk-dash" d="M900,490Q1010,470 1040,390"/>
+      <path class="chalk-dash" d="M1060,330Q1010,250 920,222"/>
+      <path class="chalk" d="M1034,392l8,-14l8,12"/>
+      <path class="chalk" d="M928,226l-14,-2l8,-12"/>
+      <path class="chalk" d="M800,150Q860,110 940,120"/>
+      <path class="chalk" d="M934,114l12,6l-12,8"/>
+    </g>
+    <g class="chalk-x" filter="url(#chalkRough)"><path d="M882,420l14,14M896,420l-14,14"/><path d="M1090,270l14,14M1104,270l-14,14"/><path d="M690,290l14,14M704,290l-14,14"/><path d="M960,120l14,14M974,120l-14,14"/></g>
+    <g filter="url(#chalkRough)"><circle class="chalk-o" cx="1000" cy="300" r="10"/><circle class="chalk-o" cx="780" cy="300" r="10"/><circle class="chalk-o" cx="890" cy="260" r="10"/></g>`
   };
   const heroEl = document.querySelector(".hero");
   const heroArt = document.getElementById("hero-art");
