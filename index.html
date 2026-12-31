@@ -1501,13 +1501,17 @@
   ];
   const SPORTS = [
     { id:"futbol", label:"Fútbol", cats: CATEGORIES },
-    { id:"nfl", label:"NFL", cats:[ {id:"nfl-retro",label:"Retro",hasRegions:false}, {id:"nfl-actuales",label:"Actuales",hasRegions:false} ] },
-    { id:"nhl", label:"NHL", cats:[ {id:"nhl-retro",label:"Retro",hasRegions:false}, {id:"nhl-actuales",label:"Actuales",hasRegions:false} ] },
-    { id:"nba", label:"NBA", cats:[ {id:"nba-retro",label:"Retro",hasRegions:false}, {id:"nba-actuales",label:"Actuales",hasRegions:false} ] },
-    { id:"mlb", label:"MLB", cats:[ {id:"mlb-retro",label:"Retro",hasRegions:false}, {id:"mlb-actuales",label:"Actuales",hasRegions:false} ] }
+    { id:"nfl", label:"NFL", cats:[ {id:"nfl",label:"NFL",hasRegions:false} ] },
+    { id:"nhl", label:"NHL", cats:[ {id:"nhl",label:"NHL",hasRegions:false} ] },
+    { id:"nba", label:"NBA", cats:[ {id:"nba",label:"NBA",hasRegions:false} ] },
+    { id:"mlb", label:"MLB", cats:[ {id:"mlb",label:"MLB",hasRegions:false} ] }
   ];
   const ALLCATS = SPORTS.reduce((a,sp)=>a.concat(sp.cats), []);
-  function sportOfCat(cat){ const sp = SPORTS.find(x=>x.cats.some(c=>c.id===cat)); return sp ? sp.id : "futbol"; }
+  function sportOfCat(cat){
+    let sp = SPORTS.find(x=>x.cats.some(c=>c.id===cat));
+    if(!sp) sp = SPORTS.find(x=>x.id!=="futbol" && String(cat).startsWith(x.id+"-"));
+    return sp ? sp.id : "futbol";
+  }
   let activeSport = "futbol";
   function curSport(){ return SPORTS.find(x=>x.id===activeSport); }
 
@@ -1776,7 +1780,7 @@
   const fCat = document.getElementById("f-cat");
   const fSport = document.getElementById("f-sport");
   fSport.innerHTML = SPORTS.map(sp=>`<option value="${sp.id}">${sp.label}</option>`).join("");
-  function fillCats(){ fCat.innerHTML = SPORTS.find(x=>x.id===fSport.value).cats.map(c=>`<option value="${c.id}">${c.label}</option>`).join(""); }
+  function fillCats(){ fCat.innerHTML = SPORTS.find(x=>x.id===fSport.value).cats.map(c=>`<option value="${c.id}">${c.label}</option>`).join(""); fCat.parentElement.style.display = fSport.value==="futbol" ? "" : "none"; }
   const fRegionWrap = document.getElementById("f-region-wrap");
   const fRegion = document.getElementById("f-region");
   const imgPreview = document.getElementById("img-preview");
@@ -2325,6 +2329,8 @@
   }
 
   function renderTabs(){
+    tabsEl.style.display = activeSport === "futbol" ? "" : "none";
+    if(activeSport !== "futbol"){ tabsEl.innerHTML = ""; return; }
     tabsEl.innerHTML = curSport().cats.map(c => `
       <button class="tab ${c.id===activeCat ? 'active':''}" data-cat="${c.id}">${c.label}</button>
     `).join("");
@@ -2375,14 +2381,14 @@
     let items;
     if(searchQuery){
       const q = normalizeText(searchQuery);
-      items = PRODUCTS.filter(p => ALLCATS.some(c => c.id === p.cat) && normalizeText(p.name + " " + p.meta).includes(q));
+      items = PRODUCTS.filter(p => (ALLCATS.some(c => c.id === p.cat) || sportOfCat(p.cat) !== "futbol") && normalizeText(p.name + " " + p.meta).includes(q));
       headingEl.textContent = `Resultados para "${searchQuery}"`;
       subtabsEl.classList.add("hidden");
       subtabsEl.innerHTML = "";
     } else {
       const cfg = ALLCATS.find(c=>c.id===activeCat);
-      headingEl.textContent = activeSport==="futbol" ? cfg.label : (curSport().label + " · " + cfg.label);
-      items = PRODUCTS.filter(p => p.cat === activeCat);
+      headingEl.textContent = activeSport==="futbol" ? cfg.label : curSport().label;
+      items = activeSport==="futbol" ? PRODUCTS.filter(p => p.cat === activeCat) : PRODUCTS.filter(p => sportOfCat(p.cat) === activeSport);
       if(cfg.hasRegions){
         items = items.filter(p => p.region === activeRegion);
       }
@@ -2583,7 +2589,7 @@
       fMeta.value = p.meta;
       fPrice.value = p.price;
       fSport.value = sportOfCat(p.cat); fillCats();
-      fCat.value = p.cat;
+      fCat.value = p.cat; if(fCat.selectedIndex < 0) fCat.selectedIndex = 0;
       fRegion.value = p.region || "europa";
       if(!(p.images && p.images.length) && p.thumbs && p.thumbs.length) toast("Cargando fotos…");
       pendingImages = [...(await getFullImages(p))];
@@ -2605,7 +2611,7 @@
 
   function toggleRegionField(){
     const cfg = ALLCATS.find(c=>c.id===fCat.value);
-    fRegionWrap.style.display = cfg.hasRegions ? "block" : "none";
+    fRegionWrap.style.display = (cfg && cfg.hasRegions) ? "block" : "none";
   }
 
   fCat.addEventListener("change", toggleRegionField);
