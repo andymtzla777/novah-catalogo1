@@ -964,8 +964,17 @@
   .lb-heart{ top:10px; left:14px; width:40px; height:40px; z-index:3; }
   .lb-heart svg{ width:20px; height:20px; }
   .lb-close{ position:absolute; top:10px; right:14px; background:rgba(255,255,255,.15); color:#fff; border:none; width:40px; height:40px; border-radius:50%; font-size:24px; cursor:pointer; z-index:2; }
-  .lb-stage{ position:relative; width:min(96vw,640px); flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; touch-action:pan-y; }
+  .lb-stage{ position:relative; width:min(96vw,640px); flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; touch-action:none; overflow:hidden; border-radius:8px; }
   .lb-stage img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:8px; user-select:none; -webkit-user-drag:none; }
+  .lb-stage img{ transform-origin:50% 50%; will-change:transform; cursor:zoom-in; }
+  .lb-stage img.anim{ transition:transform .22s ease; }
+  .lb-stage.zoomed img{ cursor:grab; }
+  .lb-stage.zoomed .lb-nav{ display:none !important; }
+  .lb-zoom{ position:absolute; top:10px; right:62px; background:rgba(255,255,255,.15); color:#fff; border:none; width:40px; height:40px; border-radius:50%; cursor:pointer; z-index:2; display:flex; align-items:center; justify-content:center; }
+  .lb-zoom svg{ width:21px; height:21px; fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; }
+  .lb-zoom.on{ background:#dcae4a; }
+  .lb-zoom.on svg{ stroke:#14210f; }
+  .lb-hint{ position:absolute; bottom:6px; left:0; right:0; text-align:center; font-size:11px; color:rgba(255,255,255,.55); pointer-events:none; }
   .lb-nav{ position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.18); color:#fff; border:none; width:42px; height:42px; border-radius:50%; font-size:22px; cursor:pointer; }
   .lb-prev{ left:4px; } .lb-next{ right:4px; }
   .lb-dots{ display:flex; gap:6px; margin:10px 0 4px; }
@@ -1411,6 +1420,7 @@
 </div>
 <div class="lb" id="lb">
   <button class="lb-close" id="lb-close" aria-label="Cerrar">×</button>
+  <button class="lb-zoom" id="lb-zoom" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path id="lb-zoom-plus" d="M10.5 8v5M8 10.5h5"/></svg></button>
   <button class="save-toggle lb-heart" id="lb-heart" aria-label="Guardar" style="display:none;"><svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.03C.87 10.2 1.4 6.9 4.1 5.3c2.2-1.3 4.9-.7 6.4 1.2l1.5 1.9 1.5-1.9c1.5-1.9 4.2-2.5 6.4-1.2 2.7 1.6 3.23 4.9 1.4 7.67C18.7 16.65 12 21 12 21z"/></svg></button>
   <div class="lb-stage" id="lb-stage">
     <button class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">‹</button>
@@ -2955,6 +2965,7 @@
   const lbDots = document.getElementById("lb-dots");
   let lbImages = [], lbIndex = 0, LB_TOKEN = 0;
   function lbShow(i){
+    if(window.__lbZoomReset) window.__lbZoomReset(true);
     lbIndex = (i + lbImages.length) % lbImages.length;
     lbImg.src = lbImages[lbIndex];
     lbDots.innerHTML = lbImages.length > 1 ? lbImages.map((_,k)=>'<span class="'+(k===lbIndex?'active':'')+'"></span>').join("") : "";
@@ -2981,7 +2992,7 @@
     const id = e.currentTarget.dataset.id;
     if(id) toggleSaved(id);
   });
-  function closeLightbox(){ lb.classList.remove("open"); }
+  function closeLightbox(){ lb.classList.remove("open"); if(window.__lbZoomReset) window.__lbZoomReset(true); }
   document.getElementById("lb-close").addEventListener("click", closeLightbox);
   document.getElementById("lb-prev").addEventListener("click", e=>{ e.stopPropagation(); lbShow(lbIndex-1); });
   document.getElementById("lb-next").addEventListener("click", e=>{ e.stopPropagation(); lbShow(lbIndex+1); });
@@ -2995,12 +3006,88 @@
   (function(){
     const st = document.getElementById("lb-stage");
     let x0 = null;
-    st.addEventListener("touchstart", e=>{ x0 = e.touches[0].clientX; }, {passive:true});
+    st.addEventListener("touchstart", e=>{ x0 = e.touches.length > 1 ? null : e.touches[0].clientX; }, {passive:true});
     st.addEventListener("touchend", e=>{
-      if(x0 === null) return;
+      if(x0 === null || (window.__lbZoom && window.__lbZoom.s > 1.02)) { x0 = null; return; }
       const dx = e.changedTouches[0].clientX - x0; x0 = null;
       if(Math.abs(dx) > 40 && lbImages.length > 1) lbShow(lbIndex + (dx < 0 ? 1 : -1));
     });
+  })();
+
+
+  // ===== Zoom del visor (lupa, rueda, pellizco, doble toque y arrastre) =====
+  (function(){
+    const st = document.getElementById("lb-stage"), img = document.getElementById("lb-img"), btn = document.getElementById("lb-zoom"), plus = document.getElementById("lb-zoom-plus");
+    const Z = window.__lbZoom = { s:1, x:0, y:0 };
+    const MAXS = 4;
+    function clamp(){
+      const w = img.offsetWidth, h = img.offsetHeight;
+      const mx = Math.max(0, (w*Z.s - st.clientWidth)/2), my = Math.max(0, (h*Z.s - st.clientHeight)/2);
+      Z.x = Math.min(mx, Math.max(-mx, Z.x)); Z.y = Math.min(my, Math.max(-my, Z.y));
+      if(Z.s <= 1.001){ Z.s = 1; Z.x = 0; Z.y = 0; }
+    }
+    function apply(anim){
+      img.classList.toggle("anim", !!anim);
+      img.style.transform = Z.s === 1 ? "" : "translate("+Z.x+"px,"+Z.y+"px) scale("+Z.s+")";
+      const on = Z.s > 1.02;
+      st.classList.toggle("zoomed", on); btn.classList.toggle("on", on);
+      plus.setAttribute("d", on ? "M8 10.5h5" : "M10.5 8v5M8 10.5h5");
+      btn.setAttribute("aria-label", on ? "Alejar" : "Acercar");
+    }
+    window.__lbZoomReset = function(){ Z.s = 1; Z.x = 0; Z.y = 0; apply(false); };
+    function zoomAt(ns, cx, cy, anim){
+      ns = Math.min(MAXS, Math.max(1, ns));
+      const r = st.getBoundingClientRect(); const px = cx - (r.left + r.width/2), py = cy - (r.top + r.height/2);
+      const k = ns / Z.s; Z.x = px - (px - Z.x) * k; Z.y = py - (py - Z.y) * k; Z.s = ns;
+      clamp(); apply(anim);
+    }
+    btn.addEventListener("click", e=>{
+      e.stopPropagation();
+      const r = st.getBoundingClientRect();
+      if(Z.s > 1.02) zoomAt(1, r.left + r.width/2, r.top + r.height/2, true); else zoomAt(2.5, r.left + r.width/2, r.top + r.height/2, true);
+    });
+    st.addEventListener("wheel", e=>{
+      e.preventDefault();
+      zoomAt(Z.s * (e.deltaY < 0 ? 1.2 : 1/1.2), e.clientX, e.clientY, false);
+    }, {passive:false});
+    st.addEventListener("dblclick", e=>{
+      if(e.target.closest(".lb-nav")) return;
+      if(Z.s > 1.02) zoomAt(1, e.clientX, e.clientY, true); else zoomAt(2.5, e.clientX, e.clientY, true);
+    });
+    const ptrs = new Map(); let pinch0 = null, last = null, lastTap = 0, lastTapX = 0, lastTapY = 0, moved = false;
+    st.addEventListener("pointerdown", e=>{
+      if(e.target.closest(".lb-nav")) return;
+      st.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY}); moved = false;
+      if(ptrs.size === 2){
+        const [a,b] = [...ptrs.values()]; pinch0 = { d: Math.hypot(a.x-b.x, a.y-b.y), s: Z.s };
+      } else { last = { x:e.clientX, y:e.clientY }; }
+    });
+    st.addEventListener("pointermove", e=>{
+      if(!ptrs.has(e.pointerId)) return;
+      ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+      if(ptrs.size === 2 && pinch0){
+        const [a,b] = [...ptrs.values()]; const d = Math.hypot(a.x-b.x, a.y-b.y);
+        zoomAt(pinch0.s * d / pinch0.d, (a.x+b.x)/2, (a.y+b.y)/2, false); moved = true;
+      } else if(ptrs.size === 1 && Z.s > 1.02 && last){
+        const dx = e.clientX - last.x, dy = e.clientY - last.y;
+        if(Math.abs(dx)+Math.abs(dy) > 1) moved = true;
+        Z.x += dx; Z.y += dy; last = { x:e.clientX, y:e.clientY }; clamp(); apply(false);
+      }
+    });
+    function up(e){
+      if(!ptrs.has(e.pointerId)) return;
+      const wasOne = ptrs.size === 1; ptrs.delete(e.pointerId);
+      if(ptrs.size < 2) pinch0 = null;
+      if(ptrs.size === 1){ const p = [...ptrs.values()][0]; last = { x:p.x, y:p.y }; }
+      if(wasOne && !moved && e.pointerType === "touch"){
+        const now = Date.now();
+        if(now - lastTap < 320 && Math.hypot(e.clientX-lastTapX, e.clientY-lastTapY) < 30){
+          if(Z.s > 1.02) zoomAt(1, e.clientX, e.clientY, true); else zoomAt(2.5, e.clientX, e.clientY, true);
+          lastTap = 0;
+        } else { lastTap = now; lastTapX = e.clientX; lastTapY = e.clientY; }
+      }
+    }
+    st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
   })();
 
   // Tocar una camiseta del catálogo abre el visor
