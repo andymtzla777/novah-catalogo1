@@ -1520,7 +1520,7 @@
   ];
   const SPORTS = [
     { id:"futbol", label:"Fútbol", cats: CATEGORIES },
-    { id:"nfl", label:"NFL", cats:[ {id:"nfl",label:"NFL",hasRegions:false} ] },
+    { id:"nfl", label:"NFL", cats:[ {id:"nfl-hombres",label:"Hombres",hasRegions:false}, {id:"nfl-mujeres",label:"Mujeres",hasRegions:false} ] },
     { id:"nhl", label:"NHL", cats:[ {id:"nhl",label:"NHL",hasRegions:false} ] },
     { id:"nba", label:"NBA", cats:[ {id:"nba",label:"NBA",hasRegions:false} ] },
     { id:"mlb", label:"MLB", cats:[ {id:"mlb",label:"MLB",hasRegions:false} ] }
@@ -1528,10 +1528,16 @@
   const ALLCATS = SPORTS.reduce((a,sp)=>a.concat(sp.cats), []);
   function sportOfCat(cat){
     let sp = SPORTS.find(x=>x.cats.some(c=>c.id===cat));
-    if(!sp) sp = SPORTS.find(x=>x.id!=="futbol" && String(cat).startsWith(x.id+"-"));
+    if(!sp) sp = SPORTS.find(x=>x.id!=="futbol" && (cat === x.id || String(cat).startsWith(x.id+"-")));
     return sp ? sp.id : "futbol";
   }
   let activeSport = "futbol";
+  // Subsección de una camiseta dentro de su deporte (las NFL anteriores sin subsección cuentan como Hombres)
+  function effCat(p){ const sp = SPORTS.find(x=>x.id===sportOfCat(p.cat)); return sp.cats.some(c=>c.id===p.cat) ? p.cat : sp.cats[0].id; }
+  function inSection(p){
+    if(activeSport === "futbol") return p.cat === activeCat && (!ALLCATS.find(c=>c.id===activeCat).hasRegions || p.region === activeRegion);
+    return sportOfCat(p.cat) === activeSport && (curSport().cats.length === 1 || effCat(p) === activeCat);
+  }
   function curSport(){ return SPORTS.find(x=>x.id===activeSport); }
 
   const REGIONS = [
@@ -1799,7 +1805,7 @@
   const fCat = document.getElementById("f-cat");
   const fSport = document.getElementById("f-sport");
   fSport.innerHTML = SPORTS.map(sp=>`<option value="${sp.id}">${sp.label}</option>`).join("");
-  function fillCats(){ fCat.innerHTML = SPORTS.find(x=>x.id===fSport.value).cats.map(c=>`<option value="${c.id}">${c.label}</option>`).join(""); fCat.parentElement.style.display = fSport.value==="futbol" ? "" : "none"; }
+  function fillCats(){ fCat.innerHTML = SPORTS.find(x=>x.id===fSport.value).cats.map(c=>`<option value="${c.id}">${c.label}</option>`).join(""); fCat.parentElement.style.display = SPORTS.find(x=>x.id===fSport.value).cats.length > 1 ? "" : "none"; }
   const fRegionWrap = document.getElementById("f-region-wrap");
   const fRegion = document.getElementById("f-region");
   const imgPreview = document.getElementById("img-preview");
@@ -2356,8 +2362,8 @@
   }
 
   function renderTabs(){
-    tabsEl.style.display = activeSport === "futbol" ? "" : "none";
-    if(activeSport !== "futbol"){ tabsEl.innerHTML = ""; return; }
+    tabsEl.style.display = curSport().cats.length > 1 ? "" : "none";
+    if(curSport().cats.length < 2){ tabsEl.innerHTML = ""; return; }
     tabsEl.innerHTML = curSport().cats.map(c => `
       <button class="tab ${c.id===activeCat ? 'active':''}" data-cat="${c.id}">${c.label}</button>
     `).join("");
@@ -2408,9 +2414,7 @@
   document.getElementById("shuffle-btn").addEventListener("click", async ()=>{
     if(SHUFFLING || !editMode) return;
     // camisetas de la sección actual, en su orden actual
-    let items = activeSport === "futbol" ? PRODUCTS.filter(p => p.cat === activeCat) : PRODUCTS.filter(p => sportOfCat(p.cat) === activeSport);
-    const cfg = ALLCATS.find(c=>c.id===activeCat);
-    if(activeSport === "futbol" && cfg && cfg.hasRegions) items = items.filter(p => p.region === activeRegion);
+    const items = PRODUCTS.filter(inSection);
     if(items.length < 2) return;
     SHUFFLING = true;
     const slots = items.map(effOrd).sort((a,b)=>a-b);
@@ -2448,11 +2452,8 @@
       subtabsEl.innerHTML = "";
     } else {
       const cfg = ALLCATS.find(c=>c.id===activeCat);
-      headingEl.textContent = activeSport==="futbol" ? cfg.label : curSport().label;
-      items = activeSport==="futbol" ? PRODUCTS.filter(p => p.cat === activeCat) : PRODUCTS.filter(p => sportOfCat(p.cat) === activeSport);
-      if(cfg.hasRegions){
-        items = items.filter(p => p.region === activeRegion);
-      }
+      headingEl.textContent = activeSport==="futbol" ? cfg.label : (curSport().cats.length > 1 ? curSport().label + " · " + cfg.label : curSport().label);
+      items = PRODUCTS.filter(inSection);
       renderSubtabs();
     }
     document.getElementById("shuffle-btn").classList.toggle("hidden", !editMode || !!searchQuery || items.length < 2);
@@ -2651,7 +2652,7 @@
       fMeta.value = p.meta;
       fPrice.value = p.price;
       fSport.value = sportOfCat(p.cat); fillCats();
-      fCat.value = p.cat; if(fCat.selectedIndex < 0) fCat.selectedIndex = 0;
+      fCat.value = sportOfCat(p.cat) === "futbol" ? p.cat : effCat(p); if(fCat.selectedIndex < 0) fCat.selectedIndex = 0;
       fRegion.value = p.region || "europa";
       if(!(p.images && p.images.length) && p.thumbs && p.thumbs.length) toast("Cargando fotos…");
       pendingImages = [...(await getFullImages(p))];
